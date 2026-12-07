@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Нийгэм Судлал 8-р Анги | Ээлжит Хичээлийн Тоглоомын Платформ</title>
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <script src="https://unpkg.com/html5-qrcode"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #eef2ff;
+            color: #1f2937;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background: #ffffff;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+        .brand {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #4f46e5;
+            cursor: pointer;
+        }
+        .stats {
+            display: flex;
+            gap: 10px;
+            font-weight: 600;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .badge {
+            background: #f3f4f6;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.88rem;
+        }
+        .xp { background: #fef3c7; color: #b45309; }
+        .streak { background: #fee2e2; color: #b91c1c; }
+        .user-badge { background: #e0e7ff; color: #3730a3; }
+
+        .container {
+            max-width: 1040px;
+            margin: 25px auto;
+            padding: 0 15px;
+        }
+
+        .login-card {
+            max-width: 540px;
+            margin: 25px auto;
+            background: #ffffff;
+            padding: 28px;
+            border-radius: 18px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.07);
+            text-align: center;
+        }
+        .login-card h2 { margin-top: 0; color: #3730a3; }
+        .input-group { text-align: left; margin-bottom: 14px; }
+        .input-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #374151;
+        }
+        .input-group input, .input-group select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 11px 14px;
+            border-radius: 10px;
+            border: 1.5px solid #d1d5db;
+            font-size: 0.95rem;
+            background: #fff;
+        }
+        .input-group input:focus, .input-group select:focus {
+            outline: none;
+            border-color: #4f46e5;
+        }
+        #qr-reader {
+            width: 100%;
+            max-width: 360px;
+            margin: 15px auto;
+            display: none;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        #qr-pass-box {
+            display: none;
+            margin-top: 20px;
+            padding: 18px;
+            background: #f8fafc;
+            border: 1px dashed #6366f1;
+            border-radius: 14px;
+        }
+        #qrcode-canvas { display: flex; justify-content: center; margin: 12px 0; }
+        .err-msg {
+            color: #b91c1c;
+            background: #fee2e2;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #4f46e5, #6366f1);
+            color: white;
+            padding: 25px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .filter-bar {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        .filter-btn {
+            background: white;
+            border: 1.5px solid #c7d2fe;
+            color: #3730a3;
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 0.86rem;
+            cursor: pointer;
+        }
+        .filter-btn.active {
+            background: #4f46e5;
+            color: white;
+            border-color: #4f46e5;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+            gap: 18px;
+        }
+        .card {
+            background: white;
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-top: 4px solid #4f46e5;
+        }
+        .lesson-tag {
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: #4f46e5;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .card h3 { margin: 6px 0 8px 0; font-size: 1.08rem; }
+        .card p { font-size: 0.87rem; color: #6b7280; line-height: 1.45; margin-top: 0; }
+        .btn {
+            margin-top: 9px;
+            padding: 10px 14px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.88rem;
+        }
+        .btn-primary { background: #4f46e5; color: white; width: 100%; }
+        .btn-primary:hover { background: #3730a3; }
+        .btn-secondary { background: #10b981; color: white; width: 100%; }
+        .btn-secondary:hover { background: #059669; }
+        .btn-sub { background: #f3f4f6; color: #1f2937; width: 100%; border: 1px solid #d1d5db; }
+        .btn-sub:hover { background: #e5e7eb; }
+        .btn-light { background: rgba(255,255,255,0.2); color: white; border: 1px solid rgba(255,255,255,0.45); width: auto; }
+        .btn-light:hover { background: rgba(255,255,255,0.3); }
+
+        #app-main { display: none; }
+        #game-area, #scoreboard-area {
+            display: none;
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+        }
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 12px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .q-box {
+            background: #f8fafc;
+            border-left: 4px solid #4f46e5;
+            padding: 16px;
+            border-radius: 10px;
+            font-size: 1.12rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+            line-height: 1.45;
+        }
+        .opt-btn {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 14px 16px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            border: 2px solid #e5e7eb;
+            background: white;
+            font-size: 0.96rem;
+            cursor: pointer;
+        }
+        .opt-btn:hover:not(:disabled) { border-color: #4f46e5; background: #eef2ff; }
+        .correct { background: #d1fae5 !important; border-color: #10b981 !important; color: #065f46; font-weight: 700; }
+        .wrong { background: #fee2e2 !important; border-color: #ef4444 !important; color: #991b1b; }
+        .feedback {
+            margin-top: 15px;
+            padding: 14px;
+            border-radius: 10px;
+            display: none;
+            line-height: 1.5;
+        }
+        .match-wrap {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        @media (max-width: 600px) { .match-wrap { grid-template-columns: 1fr; } }
+        .m-item {
+            padding: 14px;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            background: #fff;
+            font-size: 0.92rem;
+        }
+        .m-item.selected { border-color: #4f46e5; background: #eef2ff; }
+        .m-item.matched { border-color: #10b981; background: #d1fae5; color: #065f46; cursor: default; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+            font-size: 0.92rem;
+        }
+        th, td {
+            border-bottom: 1px solid #e5e7eb;
+            padding: 11px 10px;
+            text-align: left;
+        }
+        th { background: #f8fafc; color: #374151; font-weight: 700; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="brand" onclick="goHome()">📘 Нийгэм Судлал 8 — Ээлжит Хичээлийн Тоглоом</div>
+    <div class="stats">
+        <div class="badge user-badge" id="user-text">👤 Зочин</div>
+        <div class="badge xp" id="xp-text">⭐ 0 XP</div>
+        <div class="badge streak" id="streak-text">🔥 0 Дараалал</div>
+        <button class="badge" id="logout-btn" style="display:none; cursor:pointer; border:1px solid #d1d5db;" onclick="logout()">Гарах</button>
+    </div>
+</header>
+
+<div class="container" id="login-screen">
+    <div class="login-card">
+        <h2>📱 QR Код Уншуулж Нэвтрэх</h2>
+        <p style="color:#6b7280; font-size:0.92rem;">
+            Ангиа сонгож, нэрээ бичээд ээлжит хичээлийн тоглоомд нэвтэрнэ үү.
+        </p>
+
+        <div class="input-group">
+            <label for="class-select">Анги сонгох</label>
+            <select id="class-select" onchange="refreshTeacherQRIfOpen()">
+                <option value="8А" data-token="NIIGEM8-8A">8А анги</option>
+                <option value="8Б" data-token="NIIGEM8-8B">8Б анги</option>
+                <option value="8В" data-token="NIIGEM8-8C">8В анги</option>
+                <option value="8Г" data-token="NIIGEM8-8D">8Г анги</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label for="student-name">Сурагчийн нэр</label>
+            <input type="text" id="student-name" placeholder="Жишээ: Анужин">
+        </div>
+
+        <div class="input-group">
+            <label for="qr-token-input">QR код доторх нэвтрэх түлхүүр</label>
+            <input type="text" id="qr-token-input" placeholder="QR уншуулах эсвэл NIIGEM8-8A гэж бичнэ үү">
+        </div>
+
+        <button class="btn btn-secondary" onclick="toggleScanner()">📷 Камераар QR код уншуулах</button>
+        <div id="qr-reader"></div>
+
+        <button class="btn btn-primary" onclick="loginWithToken()">✅ Нэвтрэх</button>
+        <button class="btn btn-sub" onclick="toggleTeacherQR()">🔑 Сонгосон ангийн QR код харуулах</button>
+
+        <div class="err-msg" id="login-err"></div>
+
+        <div id="qr-pass-box">
+            <strong id="qr-box-title">8А ангийн нэвтрэх QR код</strong>
+            <div style="font-size:0.85rem; color:#4b5563; margin-top:4px;">
+                Түлхүүр код: <strong id="active-token-label">NIIGEM8-8A</strong>
+            </div>
+            <div id="qrcode-canvas"></div>
+            <div style="font-size:0.8rem; color:#6b7280;">
+                Сурагчид утсаараа уншуулаад энэ түлхүүрээр нэвтэрнэ.
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container" id="app-main">
+    <div id="home-area">
+        <div class="hero">
+            <div>
+                <h2 id="welcome-heading">Нийгэм судлал 8-р ангийн ээлжит хичээлийн тоглоом</h2>
+                <p id="welcome-sub" style="margin:6px 0 0 0; opacity:0.95;">Ээлжит хичээл бүрээр тест болон тохиолдол/холбох тоглоом тоглоорой.</p>
+            </div>
+            <button class="btn btn-light" onclick="openScoreboard()">📊 Сурагчдын үр дүн</button>
+        </div>
+
+        <div class="filter-bar" id="filter-bar">
+            <button class="filter-btn active" onclick="setUnitFilter('ALL', this)">Бүх хичээл (8)</button>
+            <button class="filter-btn" onclick="setUnitFilter('I', this)">I бүлэг: Нийгэм</button>
+            <button class="filter-btn" onclick="setUnitFilter('II', this)">II бүлэг: Соёл</button>
+            <button class="filter-btn" onclick="setUnitFilter('III', this)">III бүлэг: Эрх зүй</button>
+            <button class="filter-btn" onclick="setUnitFilter('IV', this)">IV бүлэг: Эдийн засаг</button>
+        </div>
+
+        <div class="grid" id="lessons-grid"></div>
+    </div>
+
+    <div id="game-area">
+        <div class="top-bar">
+            <button class="btn btn-sub" style="width:auto; margin:0;" onclick="goHome()">← Буцах</button>
+            <strong id="game-title">Ээлжит хичээл</strong>
+        </div>
+        <div id="game-body"></div>
+    </div>
+
+    <div id="scoreboard-area">
+        <div class="top-bar">
+            <button class="btn btn-sub" style="width:auto; margin:0;" onclick="goHome()">← Буцах</button>
+            <strong>📊 Сурагчдын онооны хүснэгт</strong>
+            <button class="btn btn-secondary" style="width:auto; margin:0;" onclick="downloadCSV()">⬇️ CSV татах</button>
+        </div>
+        <div style="overflow-x:auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Нэр</th>
+                        <th>Анги</th>
+                        <th>Оноо (XP)</th>
+                        <th>Дараалал</th>
+                        <th>Дууссан тоглоом</th>
+                    </tr>
+                </thead>
+                <tbody id="scoreboard-body"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+const CLASS_TOKENS = {
+    "8А": "NIIGEM8-8A",
+    "8Б": "NIIGEM8-8B",
+    "8В": "NIIGEM8-8C",
+    "8Г": "NIIGEM8-8D"
+};
+
+const lessons = [
+    {
+        id: "l1",
+        unit: "I",
+        icon: "🏡",
+        tag: "I бүлэг • Ээлжит хичээл 1",
+        title: "Нийгэмшил ба гэр бүлийн үүрэг",
+        desc: "Хүн хэрхэн нийгэмшдэг вэ? Гэр бүлийн нийгэмшүүлэх үүргийг тоглоомоор шалгая.",
+        quiz: [
+            {
+                q: "8 настай хүүхэд гэрийнхээ дүрэм, эелдэг харьцааг аав ээжээсээ сурч байна. Энэ аль ойлголтод хамаарах вэ?",
+                opts: ["Анхдагч нийгэмшил", "Нийгмийн гажуудал", "Соёлын шок", "Эрэлтийн хууль"],
+                ans: 0,
+                exp: "Гэр бүлийн орчинд хүүхдийн суурь зан үйл, хэм хэмжээ төлөвших нь анхдагч нийгэмшил юм."
+            },
+            {
+                q: "Нийгэмшил хэдий хугацаанд үргэлжилдэг вэ?",
+                opts: ["Зөвхөн цэцэрлэгийн насанд", "Зөвхөн сургуульд байхад", "Хүний амьдралын туршид", "18 нас хүртэл"],
+                ans: 2,
+                exp: "Нийгэмшил нь хүн төрсөн цагаасаа насан туршдаа шинэ орчин, үүрэгт дасан зохицох тасралтгүй үйл явц юм."
+            }
+        ],
+        match: [
+            { t: "Гэр бүлийн орчин", d: "Анхдагч нийгэмшлийн суурь талбар" },
+            { t: "Сургуулийн хамт олон", d: "Албан ёсны мэдлэг, хамтын дүрэмд суралцах орчин" },
+            { t: "Үе тэнгийнхэн", d: "Нөхөрлөл, бүлгийн хэм хэмжээг турших орчин" }
+        ]
+    },
+    {
+        id: "l2",
+        unit: "I",
+        icon: "🛡️",
+        tag: "I бүлэг • Ээлжит хичээл 2",
+        title: "Байр суурь, үүрэг ба хяналт",
+        desc: "Төрөлх ба олдмол байр суурь, нийгмийн хяналт, гажуудлыг ялгаж сурцгаая.",
+        quiz: [
+            {
+                q: "Сурагч хичээлдээ тогтмол хоцрох нь нийгмийн ямар үзэгдэл бэ?",
+                opts: ["Нийгмийн гажуудал", "Төрөлх байр суурь", "Соёлын өв", "Хадгаламж"],
+                ans: 0,
+                exp: "Сургуулийн дэг журам, цагийн хэм хэмжээг зөрчсөн үйлдэл нь нийгмийн гажуудалд тооцогдоно."
+            },
+            {
+                q: "Багш сурагчийг хичээлдээ идэвхтэй оролцсоны төлөө магтах нь ямар хяналт вэ?",
+                opts: ["Албан бус эерэг хяналт", "Эдийн засгийн хяналт", "Хуулийн албадлага", "Соёлын даяаршил"],
+                ans: 0,
+                exp: "Сайшаал, магтаал нь нийгмийн зөв зан үйлийг дэмжих албан бус эерэг хяналт юм."
+            }
+        ],
+        match: [
+            { t: "Төрөлх байр суурь", d: "Хүний сонголтоос хамаарахгүй заяагдсан байр суурь" },
+            { t: "Олдмол байр суурь", d: "Хичээл зүтгэл, сонголтоор олж авсан байр суурь" },
+            { t: "Нийгмийн хяналт", d: "Дэг журам, хэм хэмжээг сахиулах зохицуулалт" }
+        ]
+    },
+    {
+        id: "l3",
+        unit: "II",
+        icon: "🏺",
+        tag: "II бүлэг • Ээлжит хичээл 3",
+        title: "Материалын ба оюуны соёл",
+        desc: "Соёлын биет ба биет бус бүтээлүүдийг тоглоомын аргаар ялгацгаая.",
+        quiz: [
+            {
+                q: "Дараах зүйлсээс аль нь оюуны соёлд хамаарах вэ?",
+                opts: ["Мөнгөн аяга", "Уртын дуу, үлгэр домог", "Эсгий туурга", "Сүйх тэрэг"],
+                ans: 1,
+                exp: "Уртын дуу, үлгэр домог, мэдлэг, уламжлал нь оюуны соёлд хамаарна."
+            },
+            {
+                q: "Монгол гэрийн мод, эсгий бүрээс соёлын аль хэлбэр вэ?",
+                opts: ["Материалын соёл", "Оюуны соёл", "Эрх зүйн соёл", "Зах зээлийн соёл"],
+                ans: 0,
+                exp: "Хүний хөдөлмөрөөр бүтээгдсэн бодит биет зүйлс материалын соёлд багтана."
+            }
+        ],
+        match: [
+            { t: "Материалын соёл", d: "Бодит биетээр орших бүтээл, эд зүйлс" },
+            { t: "Оюуны соёл", d: "Мэдлэг, зан заншил, урлаг, итгэл үнэмшил" },
+            { t: "Хэл", d: "Соёлын үнэт зүйлийг дамжуулах гол хэрэгсэл" }
+        ]
+    },
+    {
+        id: "l4",
+        unit: "II",
+        icon: "🌍",
+        tag: "II бүлэг • Ээлжит хичээл 4",
+        title: "Соёлын олон янз байдал ба өв",
+        desc: "Этноцентризм, соёлын шок болон соёлын олон янз байдлыг хүндэтгэх тоглоом.",
+        quiz: [
+            {
+                q: "Өөр улсад очоод хоол, цагийн хуваарь, харилцааны хэв маягт дасах гэж хэсэг хугацаанд түүртэхийг юу гэдэг вэ?",
+                opts: ["Соёлын шок", "Нийгмийн давхраажилт", "Алдагдсан өртөг", "Инфляц"],
+                ans: 0,
+                exp: "Танил бус соёлын орчинд ороход үүсэх дасан зохицох үеийн цочролыг соёлын шок гэнэ."
+            },
+            {
+                q: "Бусад орны соёлыг өөрийнхтэй нь зэрэгцүүлэн ойлгож хүндэтгэх нь ямар хандлага вэ?",
+                opts: ["Соёлын харьцангуй үзэл", "Этноцентризм", "Үл хайхрах байдал", "Ялгаварлан гадуурхалт"],
+                ans: 0,
+                exp: "Соёлын харьцангуй үзэл нь бүх соёлыг өөрийн нөхцөлд нь ойлгож хүндэтгэдэг."
+            }
+        ],
+        match: [
+            { t: "Этноцентризм", d: "Өөрийн соёлыг илүү дээд гэж үзэх хандлага" },
+            { t: "Соёлын шок", d: "Шинэ соёлын орчинд төөрөлдөх, цочрох мэдрэмж" },
+            { t: "Соёлын өв", d: "Ирээдүй хойч үедээ уламжлан хадгалах үнэт зүйл" }
+        ]
+    },
+    {
+        id: "l5",
+        unit: "III",
+        icon: "🌱",
+        tag: "III бүлэг • Ээлжит хичээл 5",
+        title: "Хүүхдийн эрхийн 4 бүлэг",
+        desc: "Амьдрах, хөгжих, хамгаалуулах, оролцох эрхийг жишээн дээр тааж тоглоорой.",
+        quiz: [
+            {
+                q: "Сурагч ангийнхаа шийдвэрт өөрийн саналыг чөлөөтэй хэлэх нь хүүхдийн аль эрх вэ?",
+                opts: ["Оролцох эрх", "Хамгаалуулах эрх", "Эрүүгийн эрх", "Өмчлөх эрх"],
+                ans: 0,
+                exp: "Өөрт хамаарах асуудлаар үзэл бодлоо илэрхийлэх нь оролцох эрхэд хамаарна."
+            },
+            {
+                q: "Эмнэлгийн тусламж авах, эрүүл өсөх нь хүүхдийн аль эрх вэ?",
+                opts: ["Эсэн мэнд амьдрах эрх", "Оролцох эрх", "Сонгох эрх", "Ажиллах эрх"],
+                ans: 0,
+                exp: "Эрүүл мэнд, амьд явах нөхцөлөөр хангагдах нь эсэн мэнд амьдрах эрх юм."
+            }
+        ],
+        match: [
+            { t: "Хөгжих эрх", d: "Боловсрол эзэмших, авьяасаа нээх эрх" },
+            { t: "Хамгаалуулах эрх", d: "Хүчирхийлэл, үл хайхралтаас хамгаалуулах эрх" },
+            { t: "Оролцох эрх", d: "Санал бодлоо хэлэх, шийдвэрт оролцох эрх" }
+        ]
+    },
+    {
+        id: "l6",
+        unit: "III",
+        icon: "📜",
+        tag: "III бүлэг • Ээлжит хичээл 6",
+        title: "Үндсэн хууль, хууль ба ёс суртахуун",
+        desc: "Хууль дээдлэх ёс ба ёс суртахууны хэм хэмжээг тоглоомын аргаар ялгацгаая.",
+        quiz: [
+            {
+                q: "Ахмад настанд автобусанд суудал тавьж өгөх нь юуны илрэл вэ?",
+                opts: ["Ёс суртахуун ба хүндэтгэл", "Эрүүгийн хариуцлага", "Татварын хууль", "Зах зээлийн эрэлт"],
+                ans: 0,
+                exp: "Ахмад настанд суудал тавьж өгөх нь хуулиар биш, ёс суртахуун, хүмүүнлэг зангаар зохицуулагддаг."
+            },
+            {
+                q: "Бусад хууль ямар баримт бичигт харшлах ёсгүй вэ?",
+                opts: ["Монгол Улсын Үндсэн хууль", "Сургуулийн дотоод журам", "Зар сурталчилгаа", "Гэрээний төсөл"],
+                ans: 0,
+                exp: "Үндсэн хууль нь төрийн хууль зүйн дээд үндэс болдог."
+            }
+        ],
+        match: [
+            { t: "Үндсэн хууль", d: "Улсын хамгийн дээд хүчин чадалтай эх хууль" },
+            { t: "Хууль", d: "Төрөөс баталж, албадлагаар хамгаалагддаг дүрэм" },
+            { t: "Ёс суртахуун", d: "Ухамсар, итгэл үнэмшил, олон нийтийн санаа бодол" }
+        ]
+    },
+    {
+        id: "l7",
+        unit: "IV",
+        icon: "⚖️",
+        tag: "IV бүлэг • Ээлжит хичээл 7",
+        title: "Хэрэгцээ, нөөц ба боломжийн өртөг",
+        desc: "Сонголт хийх бүрд ямар боломжийн өртөг гардаг вэ? Тоглоомоор бодож үзье.",
+        quiz: [
+            {
+                q: "Танд 20,000 төгрөг байгаа ба ном эсвэл усан сангийн тасалбар авах сонголттой. Ном авбал усан санд орох боломжоо алдана. Энэ юу вэ?",
+                opts: ["Алдагдсан боломжийн өртөг", "Цэвэр орлого", "Нийлүүлэлт", "Татварын буцаалт"],
+                ans: 0,
+                exp: "Сонголт хийхэд татгалзсан дараагийн хамгийн сайн хувилбарын үнэ цэнийг алдагдсан боломжийн өртөг гэнэ."
+            },
+            {
+                q: "Байгалийн ба хөдөлмөрийн нөөц ямар шинжтэй вэ?",
+                opts: ["Хязгаарлагдмал (хомсдолтой)", "Хязгааргүй арвин", "Үнэгүй тархсан", "Өөрчлөгддөггүй"],
+                ans: 0,
+                exp: "Нөөц хязгаарлагдмал байдаг тул бид зөв эрэмбэлж сонголт хийдэг."
+            }
+        ],
+        match: [
+            { t: "Хэрэгцээ", d: "Амьдрахад зайлшгүй шаардлагатай зүйл" },
+            { t: "Хүсэл", d: "Нэмэлт таашаал өгөх сонголтын зүйл" },
+            { t: "Боломжийн өртөг", d: "Татгалзсан хамгийн сайн хувилбарын үнэ цэн" }
+        ]
+    },
+    {
+        id: "l8",
+        unit: "IV",
+        icon: "🏦",
+        tag: "IV бүлэг • Ээлжит хичээл 8",
+        title: "Эрэлт, нийлүүлэлт ба хувийн санхүү",
+        desc: "Үнийн хөдөлгөөн ба хувийн төсөв, хадгаламжийн ухаалаг дадлыг бататгая.",
+        quiz: [
+            {
+                q: "Сурагчийн дэвтрийн эрэлт өсөж, нийлүүлэлт хэвээр байвал үнэ яах вэ?",
+                opts: ["Өснө", "Буурна", "Тэг болно", "Устгагдана"],
+                ans: 0,
+                exp: "Эрэлт нэмэгдэхэд барааны үнэ өсөх хандлагатай байдаг."
+            },
+            {
+                q: "Орлого, зарлагаа урьдчилан тооцоолж төлөвлөхийг юу гэдэг вэ?",
+                opts: ["Төсөв зохиох", "Этноцентризм", "Соёлын шок", "Гажуудал"],
+                ans: 0,
+                exp: "Орлого, зарлагаа төлөвлөхийг төсөв зохиох гэнэ."
+            }
+        ],
+        match: [
+            { t: "Эрэлт", d: "Худалдан авах чадвартай хэрэгцээ, хүсэл" },
+            { t: "Нийлүүлэлт", d: "Зах зээлд гаргаж буй бараа, үйлчилгээ" },
+            { t: "Хадгаламж", d: "Ирээдүйд зориулан хуримтлуулсан мөнгө" }
+        ]
+    }
+];
+
+let studentsLog = JSON.parse(localStorage.getItem("niigem8LessonsLog") || "[]");
+let currentStudent = null;
+let activeFilter = "ALL";
+let curLesson = null;
+let qIdx = 0;
+let score = 0;
+let html5QrCode = null;
+let scannerRunning = false;
+
+function saveStudentsLog() {
+    localStorage.setItem("niigem8LessonsLog", JSON.stringify(studentsLog));
+}
+
+function syncCurrentStudentToLog() {
+    if (!currentStudent) return;
+    const idx = studentsLog.findIndex(
+        s => s.name.toLowerCase() === currentStudent.name.toLowerCase() && s.className === currentStudent.className
+    );
+    const record = {
+        name: currentStudent.name,
+        className: currentStudent.className,
+        xp: currentStudent.xp,
+        streak: currentStudent.streak,
+        doneTasks: Array.from(currentStudent.doneTasks)
+    };
+    if (idx >= 0) studentsLog[idx] = record;
+    else studentsLog.push(record);
+    saveStudentsLog();
+}
+
+function showLoginError(msg) {
+    const el = document.getElementById("login-err");
+    el.innerText = msg;
+    el.style.display = "block";
+}
+
+function hideLoginError() {
+    document.getElementById("login-err").style.display = "none";
+}
+
+function renderQRCodeForSelectedClass() {
+    const cls = document.getElementById("class-select").value;
+    const token = CLASS_TOKENS[cls];
+    const canvasDiv = document.getElementById("qrcode-canvas");
+    document.getElementById("qr-box-title").innerText = `${cls} ангийн нэвтрэх QR код`;
+    document.getElementById("active-token-label").innerText = token;
+    canvasDiv.innerHTML = "";
+    new QRCode(canvasDiv, { text: token, width: 170, height: 170 });
+}
+
+function toggleTeacherQR() {
+    const box = document.getElementById("qr-pass-box");
+    if (box.style.display === "block") {
+        box.style.display = "none";
+        return;
+    }
+    box.style.display = "block";
+    renderQRCodeForSelectedClass();
+}
+
+function refreshTeacherQRIfOpen() {
+    if (document.getElementById("qr-pass-box").style.display === "block") {
+        renderQRCodeForSelectedClass();
+    }
+}
+
+async function toggleScanner() {
+    hideLoginError();
+    const readerEl = document.getElementById("qr-reader");
+    if (scannerRunning && html5QrCode) {
+        await html5QrCode.stop();
+        scannerRunning = false;
+        readerEl.style.display = "none";
+        return;
+    }
+    if (typeof Html5Qrcode === "undefined") {
+        showLoginError("QR сканнерийн сан ачааллагдаагүй байна. Түлхүүр кодыг гараар бичиж нэвтэрнэ үү.");
+        return;
+    }
+    readerEl.style.display = "block";
+    html5QrCode = new Html5Qrcode("qr-reader");
+    try {
+        await html5QrCode.start(
+            { facingMode: "environment" },
+            { fps: 10, qrbox: { width: 220, height: 220 } },
+            async (decodedText) => {
+                document.getElementById("qr-token-input").value = decodedText.trim();
+                await html5QrCode.stop();
+                scannerRunning = false;
+                readerEl.style.display = "none";
+                loginWithToken();
+            },
+            () => {}
+        );
+        scannerRunning = true;
+    } catch (err) {
+        readerEl.style.display = "none";
+        showLoginError("Камер нээгдсэнгүй. Түлхүүр кодоо гараар оруулж нэвтэрнэ үү.");
+    }
+}
+
+function loginWithToken() {
+    hideLoginError();
+    const cls = document.getElementById("class-select").value;
+    const expectedToken = CLASS_TOKENS[cls];
+    const nameVal = document.getElementById("student-name").value.trim();
+    const tokenVal = document.getElementById("qr-token-input").value.trim().toUpperCase();
+
+    if (!nameVal) {
+        showLoginError("Сурагчийн нэрээ оруулна уу.");
+        return;
+    }
+    if (tokenVal !== expectedToken) {
+        showLoginError(`${cls} ангийн нэвтрэх QR түлхүүр буруу байна (${expectedToken} уншуулна уу).`);
+        return;
+    }
+
+    const existing = studentsLog.find(
+        s => s.name.toLowerCase() === nameVal.toLowerCase() && s.className === cls
+    );
+
+    currentStudent = {
+        name: nameVal,
+        className: cls,
+        xp: existing ? existing.xp : 0,
+        streak: existing ? existing.streak : 0,
+        doneTasks: new Set(existing ? existing.doneTasks : [])
+    };
+
+    syncCurrentStudentToLog();
+    document.getElementById("user-text").innerText = `👤 ${currentStudent.name} (${currentStudent.className})`;
+    document.getElementById("logout-btn").style.display = "inline-block";
+    document.getElementById("welcome-heading").innerText = `Сайн байна уу, ${currentStudent.name}!`;
+    document.getElementById("welcome-sub").innerText = `${currentStudent.className} ангийн Нийгэм судлалын ээлжит хичээлийн даалгавар`;
+    document.getElementById("login-screen").style.display = "none";
+    document.getElementById("app-main").style.display = "block";
+    updateStats();
+    renderLessons();
+}
+
+function logout() {
+    currentStudent = null;
+    document.getElementById("user-text").innerText = "👤 Зочин";
+    document.getElementById("logout-btn").style.display = "none";
+    document.getElementById("app-main").style.display = "none";
+    document.getElementById("login-screen").style.display = "block";
+    document.getElementById("qr-token-input").value = "";
+    updateStats();
+}
+
+function updateStats() {
+    const xp = currentStudent ? currentStudent.xp : 0;
+    const streak = currentStudent ? currentStudent.streak : 0;
+    document.getElementById("xp-text").innerText = `⭐ ${xp} XP`;
+    document.getElementById("streak-text").innerText = `🔥 ${streak} Дараалал`;
+}
+
+function setUnitFilter(unitCode, btnEl) {
+    activeFilter = unitCode;
+    document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+    if (btnEl) btnEl.classList.add("active");
+    renderLessons();
+}
+
+function goHome() {
+    document.getElementById("game-area").style.display = "none";
+    document.getElementById("scoreboard-area").style.display = "none";
+    document.getElementById("home-area").style.display = "block";
+    renderLessons();
+}
+
+function openScoreboard() {
+    document.getElementById("home-area").style.display = "none";
+    document.getElementById("game-area").style.display = "none";
+    document.getElementById("scoreboard-area").style.display = "block";
+
+    const tbody = document.getElementById("scoreboard-body");
+    const sorted = [...studentsLog].sort((a, b) => b.xp - a.xp);
+    if (!sorted.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#6b7280;">Одоогоор бүртгэлтэй сурагч алга.</td></tr>`;
+        return;
+    }
+
+    tbody.innerHTML = sorted.map((s, idx) => `
+        <tr>
+            <td>${idx + 1}</td>
+            <td><strong>${s.name}</strong></td>
+            <td>${s.className}</td>
+            <td><strong>${s.xp} XP</strong></td>
+            <td>🔥 ${s.streak}</td>
+            <td>${s.doneTasks.length} тоглоом</td>
+        </tr>
+    `).join("");
+}
+
+function downloadCSV() {
+    if (!studentsLog.length) return;
+    const rows = [["Нэр", "Анги", "XP", "Дараалал", "Дууссан тоглоом"]];
+    studentsLog.forEach(s => {
+        rows.push([s.name, s.className, s.xp, s.streak, s.doneTasks.join(" | ")]);
+    });
+    const csvContent = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+    const blob = new Blob(["\uFEFF" + csvContent], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "niigem_sudlal_8_eeljit_hicheel.csv";
+    a.click();
+    URL.revokeObjectURL(url);
+}
+
+function renderLessons() {
+    const grid = document.getElementById("lessons-grid");
+    grid.innerHTML = "";
+    const filtered = activeFilter === "ALL" ? lessons : lessons.filter(l => l.unit === activeFilter);
+
+    filtered.forEach(l => {
+        const quizDone = currentStudent && currentStudent.doneTasks.has(`${l.id}_quiz`);
+        const matchDone = currentStudent && currentStudent.doneTasks.has(`${l.id}_match`);
+        const div = document.createElement("div");
+        div.className = "card";
+        div.innerHTML = `
+            <div>
+                <div style="font-size:1.7rem;">${l.icon}</div>
+                <div class="lesson-tag">${l.tag}</div>
+                <h3>${l.title}</h3>
+                <p>${l.desc}</p>
+            </div>
+            <div>
+                <button class="btn btn-primary" onclick="startQuiz('${l.id}')">🎯 Хичээлийн тест ${quizDone ? "✅" : ""}</button>
+                <button class="btn btn-sub" onclick="startMatch('${l.id}')">🧩 Ойлголт холбох ${matchDone ? "✅" : ""}</button>
+            </div>
+        `;
+        grid.appendChild(div);
+    });
+}
+
+function startQuiz(id) {
+    curLesson = lessons.find(x => x.id === id);
+    qIdx = 0;
+    score = 0;
+    document.getElementById("home-area").style.display = "none";
+    document.getElementById("game-area").style.display = "block";
+    document.getElementById("game-title").innerText = `${curLesson.tag}: ${curLesson.title} — Тест`;
+    showQ();
+}
+
+function showQ() {
+    const item = curLesson.quiz[qIdx];
+    const body = document.getElementById("game-body");
+    let optsHtml = item.opts.map((o, i) =>
+        `<button class="opt-btn" id="o-${i}" onclick="pickAns(${i})">${o}</button>`
+    ).join("");
+
+    body.innerHTML = `
+        <div style="margin-bottom:10px; color:#6b7280; font-weight:600;">
+            Асуулт ${qIdx + 1} / ${curLesson.quiz.length}
+        </div>
+        <div class="q-box">${item.q}</div>
+        <div>${optsHtml}</div>
+        <div class="feedback" id="fb"></div>
+        <button class="btn btn-primary" id="next-btn" style="display:none; width:auto; margin-top:15px;" onclick="nextQ()">Дараагийнх →</button>
+    `;
+}
+
+function pickAns(i) {
+    const item = curLesson.quiz[qIdx];
+    const fb = document.getElementById("fb");
+    for (let k = 0; k < item.opts.length; k++) {
+        const b = document.getElementById("o-" + k);
+        b.disabled = true;
+        if (k === item.ans) b.classList.add("correct");
+    }
+    if (i === item.ans) {
+        score++;
+        currentStudent.streak++;
+        const gain = 20 + currentStudent.streak * 2;
+        currentStudent.xp += gain;
+        fb.style.background = "#ecfdf5";
+        fb.style.color = "#065f46";
+        fb.innerHTML = `<strong>Зөв! (+${gain} XP)</strong><br>${item.exp}`;
+    } else {
+        document.getElementById("o-" + i).classList.add("wrong");
+        currentStudent.streak = 0;
+        fb.style.background = "#fef2f2";
+        fb.style.color = "#991b1b";
+        fb.innerHTML = `<strong>Буруу байна.</strong><br>${item.exp}`;
+    }
+    syncCurrentStudentToLog();
+    updateStats();
+    fb.style.display = "block";
+    document.getElementById("next-btn").style.display = "inline-block";
+}
+
+function nextQ() {
+    qIdx++;
+    if (qIdx < curLesson.quiz.length) {
+        showQ();
+    } else {
+        if (score >= 1) {
+            currentStudent.doneTasks.add(`${curLesson.id}_quiz`);
+            syncCurrentStudentToLog();
+        }
+        document.getElementById("game-body").innerHTML = `
+            <div style="text-align:center; padding:20px;">
+                <h2>🎉 Ээлжит хичээлийн тест дууслаа!</h2>
+                <p style="font-size:1.1rem; margin:12px 0;">Зөв хариулт: <strong>${score} / ${curLesson.quiz.length}</strong></p>
+                <button class="btn btn-primary" style="width:auto;" onclick="goHome()">Хичээлүүд рүү буцах</button>
+            </div>
+        `;
+    }
+}
+
+let selT = null, selD = null, matchedPairs = 0, defsShuffled = [];
+
+function startMatch(id) {
+    curLesson = lessons.find(x => x.id === id);
+    selT = null;
+    selD = null;
+    matchedPairs = 0;
+    defsShuffled = curLesson.match.map((m, i) => ({ idx: i, d: m.d })).sort(() => Math.random() - 0.5);
+
+    document.getElementById("home-area").style.display = "none";
+    document.getElementById("game-area").style.display = "block";
+    document.getElementById("game-title").innerText = `${curLesson.tag}: ${curLesson.title} — Холбох тоглоом`;
+
+    let leftHtml = curLesson.match.map((m, i) =>
+        `<div class="m-item" id="t-${i}" onclick="clickT(${i})">${m.t}</div>`
+    ).join("");
+    let rightHtml = defsShuffled.map((x, j) =>
+        `<div class="m-item" id="d-${j}" onclick="clickD(${j})">${x.d}</div>`
+    ).join("");
+
+    document.getElementById("game-body").innerHTML = `
+        <p style="color:#6b7280; margin-bottom:15px;">Зүүн талын ойлголтыг баруун талын тодорхойлолттой нь дарж холбоорой.</p>
+        <div class="match-wrap">
+            <div>${leftHtml}</div>
+            <div>${rightHtml}</div>
+        </div>
+    `;
+}
+
+function clickT(i) {
+    if (document.getElementById("t-" + i).classList.contains("matched")) return;
+    document.querySelectorAll('[id^="t-"]').forEach(el => el.classList.remove("selected"));
+    document.getElementById("t-" + i).classList.add("selected");
+    selT = i;
+    checkMatch();
+}
+
+function clickD(j) {
+    if (document.getElementById("d-" + j).classList.contains("matched")) return;
+    document.querySelectorAll('[id^="d-"]').forEach(el => el.classList.remove("selected"));
+    document.getElementById("d-" + j).classList.add("selected");
+    selD = j;
+    checkMatch();
+}
+
+function checkMatch() {
+    if (selT === null || selD === null) return;
+    const tEl = document.getElementById("t-" + selT);
+    const dEl = document.getElementById("d-" + selD);
+    if (defsShuffled[selD].idx === selT) {
+        tEl.classList.remove("selected");
+        dEl.classList.remove("selected");
+        tEl.classList.add("matched");
+        dEl.classList.add("matched");
+        currentStudent.xp += 15;
+        currentStudent.streak++;
+        matchedPairs++;
+        syncCurrentStudentToLog();
+        updateStats();
+        if (matchedPairs === curLesson.match.length) {
+            currentStudent.doneTasks.add(`${curLesson.id}_match`);
+            syncCurrentStudentToLog();
+            setTimeout(() => {
+                document.getElementById("game-body").innerHTML = `
+                    <div style="text-align:center; padding:20px;">
+                        <h2>🧩 Бүгдийг зөв холболоо!</h2>
+                        <p style="margin:10px 0;">Та энэ ээлжит хичээлийн ойлголтуудыг амжилттай бататгалаа.</p>
+                        <button class="btn btn-primary" style="width:auto;" onclick="goHome()">Хичээлүүд рүү буцах</button>
+                    </div>
+                `;
+            }, 400);
+        }
+    } else {
+        currentStudent.streak = 0;
+        syncCurrentStudentToLog();
+        updateStats();
+        setTimeout(() => {
+            tEl.classList.remove("selected");
+            dEl.classList.remove("selected");
+        }, 350);
+    }
+    selT = null;
+    selD = null;
+}
+
+updateStats();
+</script>
+</body>
+</html>
