@@ -673,7 +673,7 @@
         </div>
 
         <div id="admin-login-form" style="display:none;">
-            <p style="color:#6b7280; font-size:0.92rem;">Админ эрхээр нэвтэрч анги ангиар ялгарсан сурагчдын даалгавар гүйцэтгэлийн оноог хянана уу.</p>
+            <p style="color:#6b7280; font-size:0.92rem;">Админ эрхээр нэвтэрч нэвтэрч орсон бүх сурагчийн даалгавар гүйцэтгэлийн оноог анги ангиар нь хянана уу.</p>
             <div class="input-group">
                 <label for="admin-pass-input">Админ нууц код</label>
                 <input type="password" id="admin-pass-input" placeholder="Нууц кодоо оруулна уу">
@@ -701,13 +701,13 @@
                 <h2 id="welcome-heading">Нийгэм судлал 8-р ангийн ээлжит хичээлийн тоглоом</h2>
                 <p id="welcome-sub" style="margin:6px 0 0 0; opacity:0.95;">Үг нөхөх, тохиолдол шинжлэх, ангилах, хос холбох тоглоомоор XP цуглуулж мөрөөдлийн шагналаа ахиулаарай!</p>
             </div>
-            <button class="btn btn-light" onclick="openScoreboard()">📊 Оноо ба гүйцэтгэлийн самбар</button>
+            <button class="btn btn-light" onclick="openScoreboard()">📊 Миний оноо ба гүйцэтгэл</button>
         </div>
 
         <div class="live-board" id="live-peer-board">
             <div class="live-board-header">
-                <strong>🏆 Нэгдсэн онооны самбар (Нэвтэрсэн сурагчдын оноо)</strong>
-                <span style="font-size:0.82rem; color:#6b7280;" id="live-count-label">0 сурагч</span>
+                <strong id="live-board-title">🌟 Миний даалгаврын оноо</strong>
+                <span style="font-size:0.82rem; color:#6b7280;" id="live-count-label">0 XP</span>
             </div>
             <div class="live-pills" id="live-peer-pills"></div>
         </div>
@@ -744,9 +744,9 @@
     <div id="scoreboard-area">
         <div class="top-bar">
             <button class="btn btn-sub" style="width:auto; margin:0;" onclick="goHome()">← Буцах</button>
-            <strong id="scoreboard-title">📊 Сурагчдын даалгавар гүйцэтгэлийн оноо</strong>
+            <strong id="scoreboard-title">📊 Даалгавар гүйцэтгэлийн оноо</strong>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <button class="btn btn-secondary" style="width:auto; margin:0;" onclick="downloadCSV()">⬇️ CSV татах</button>
+                <button class="btn btn-secondary" id="csv-btn" style="width:auto; margin:0;" onclick="downloadCSV()">⬇️ CSV татах</button>
                 <button class="btn btn-danger" id="clear-log-btn" style="display:none; margin:0;" onclick="clearAllStudentLogs()">🗑️ Бүртгэл цэвэрлэх</button>
             </div>
         </div>
@@ -1184,6 +1184,24 @@ function getRecords() {
 function saveRecords(list) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
 }
+function ensureStudentRegistered(name, className) {
+    const list = getRecords();
+    let rec = list.find(r => r.name === name && r.className === className);
+    if (!rec) {
+        rec = {
+            name,
+            className,
+            xp: 0,
+            streak: 0,
+            answered: 0,
+            correctCount: 0,
+            logs: ["Системд нэвтэрч даалгаврын хаалга нээсэн"]
+        };
+        list.push(rec);
+        saveRecords(list);
+    }
+    return rec;
+}
 function getRank(xp) {
     if (xp >= 200) return "🏆 Нийгмийн мэргэн шинжээч";
     if (xp >= 100) return "🔎 Идэвхтэй судлаач";
@@ -1249,7 +1267,7 @@ function addXPAndLog(deltaXP, isCorrect, lessonTitle, note) {
         rec.streak = 0;
     }
     rec.logs.unshift(`${lessonTitle}: ${note} (${deltaXP >= 0 ? "+" : ""}${deltaXP} XP)`);
-    rec.logs = rec.logs.slice(0, 12);
+    rec.logs = rec.logs.slice(0, 15);
     saveRecords(list);
     updateHeader();
     renderLiveBoard();
@@ -1300,8 +1318,10 @@ function showLoginErr(msg) {
 }
 function loginWithToken() {
     const className = document.getElementById("class-select").value;
-    const name = document.getElementById("student-name").value.trim() || "Судлаач";
+    const rawName = document.getElementById("student-name").value.trim();
+    const name = rawName || "Судлаач";
     currentUser = { role: "student", name, className };
+    ensureStudentRegistered(name, className);
     playDoorOpenAnimation(
         `🚪 ${className} ангийн хаалга нээгдлээ!`,
         `Тавтай морил, ${name}! Даалгавруудаа тоглоомын аргаар гүйцэтгээрэй.`,
@@ -1325,9 +1345,11 @@ function enterMainApp() {
     }
     document.getElementById("login-screen").style.display = "none";
     document.getElementById("app-main").style.display = "block";
-    document.getElementById("clear-log-btn").style.display = currentUser.role === "admin" ? "inline-block" : "none";
-    document.getElementById("welcome-heading").textContent = currentUser.role === "admin"
-        ? "Админ хяналтын самбар — Анги ангийн сурагчдын оноо"
+    const isAdmin = currentUser.role === "admin";
+    document.getElementById("clear-log-btn").style.display = isAdmin ? "inline-block" : "none";
+    document.getElementById("csv-btn").style.display = isAdmin ? "inline-block" : "none";
+    document.getElementById("welcome-heading").textContent = isAdmin
+        ? "Админ хяналтын самбар — Бүх сурагчийн оноо анги ангиар"
         : `Сайн байна уу, ${currentUser.name} (${currentUser.className})!`;
     updateHeader();
     renderLiveBoard();
@@ -1403,19 +1425,46 @@ function renderLessons() {
         </div>
     `).join("");
 }
+
 function renderLiveBoard() {
-    const records = getRecords().sort((a, b) => b.xp - a.xp);
-    document.getElementById("live-count-label").textContent = `${records.length} сурагч`;
     const pills = document.getElementById("live-peer-pills");
-    if (!records.length) {
-        pills.innerHTML = `<span style="color:#6b7280; font-size:0.88rem;">Одоогоор оноо бүртгэгдсэн сурагч алга байна.</span>`;
+    const titleEl = document.getElementById("live-board-title");
+    const countEl = document.getElementById("live-count-label");
+
+    if (!currentUser) return;
+
+    if (currentUser.role === "admin") {
+        const records = getRecords().sort((a, b) => b.xp - a.xp);
+        titleEl.textContent = "🏆 Нэвтэрсэн сурагчдын нийт дүн (Админ)";
+        countEl.textContent = `${records.length} сурагч`;
+        if (!records.length) {
+            pills.innerHTML = `<span style="color:#6b7280; font-size:0.88rem;">Одоогоор нэвтэрсэн сурагч алга байна.</span>`;
+            return;
+        }
+        pills.innerHTML = records.slice(0, 10).map((r, i) => `
+            <div class="live-pill ${i === 0 ? "top1" : ""}">
+                ${i === 0 ? "🥇" : `#${i + 1}`} ${r.name} (${r.className}) — ${r.xp} XP
+            </div>
+        `).join("");
         return;
     }
-    pills.innerHTML = records.slice(0, 8).map((r, i) => `
-        <div class="live-pill ${i === 0 ? "top1" : ""}">
-            ${i === 0 ? "🥇" : `#${i + 1}`} ${r.name} (${r.className}) — ${r.xp} XP
-        </div>
-    `).join("");
+
+    // Сурагчийн хэсэг: зөвхөн өөрийн оноог харуулна, бусад сурагчийн оноог харуулахгүй
+    const myRec = getStudentRecord(currentUser.name, currentUser.className) || {
+        name: currentUser.name,
+        className: currentUser.className,
+        xp: 0,
+        streak: 0,
+        answered: 0,
+        correctCount: 0
+    };
+    titleEl.textContent = `🌟 Миний даалгаврын оноо (${myRec.name} • ${myRec.className})`;
+    countEl.textContent = `${myRec.xp} XP`;
+    pills.innerHTML = `
+        <div class="live-pill top1">⭐ Нийт оноо: ${myRec.xp} XP</div>
+        <div class="live-pill">✅ Зөв хариулт: ${myRec.correctCount} / ${myRec.answered}</div>
+        <div class="live-pill">🏅 Цол: ${getRank(myRec.xp)}</div>
+    `;
 }
 
 function goHome() {
@@ -1481,7 +1530,7 @@ function startLesson(id) {
         <hr style="margin:24px 0; border:none; border-top:1px solid #e5e7eb;">
         <span class="stage-badge">🧩 Хос холбох тоглоом (+20 XP)</span>
         <h3 style="margin:4px 0 6px 0;">Ойлголт ба тодорхойлолтыг зөв холбоорой</h3>
-        <p style="color:#6b7280; font-size:0.9rem; margin-top:0;">Эхлээд зүүн талын ойлголтыг дарж сонгоод, дараа нь баруун талын зөв тодорхойлолтыг дарна уу.</p>
+        <p style="color:#6b7280; font-size:0.9rem; margin-top:0;">Зүүн эсвэл баруун баганаас эхэлж нэгийг сонгоод, харгалзах хосыг нь дарж холбоно уу.</p>
         <div class="match-wrap" id="match-container"></div>
         <div class="feedback" id="match-fb"></div>
     `;
@@ -1689,80 +1738,87 @@ function renderMatch(lesson) {
     const fb = document.getElementById("match-fb");
     fb.style.display = "none";
 
-    const leftItems = lesson.match.map((m, idx) => ({ pairId: idx, text: m.t }));
+    const leftItems = lesson.match.map((m, idx) => ({ pairId: String(idx), text: m.t }));
     const rightItems = lesson.match
-        .map((m, idx) => ({ pairId: idx, text: m.d }))
+        .map((m, idx) => ({ pairId: String(idx), text: m.d }))
         .sort(() => Math.random() - 0.5);
 
-    let selectedLeftEl = null;
+    let selectedBtn = null;
     let matchedCount = 0;
     let awardGiven = false;
 
     wrap.innerHTML = `
         <div>
             <div class="m-col-title">📌 Ойлголтууд</div>
-            ${leftItems.map((m, i) => `<button type="button" class="m-item" style="width:100%; text-align:left;" id="ml-${i}" data-pair="${m.pairId}">${m.t}</button>`).join("")}
+            ${leftItems.map((m, i) => `<button type="button" class="m-item" style="width:100%; text-align:left;" id="ml-${i}" data-side="left" data-pair="${m.pairId}">${m.t}</button>`).join("")}
         </div>
         <div>
             <div class="m-col-title">📝 Тодорхойлолтууд</div>
-            ${rightItems.map((m, i) => `<button type="button" class="m-item" style="width:100%; text-align:left;" id="mr-${i}" data-pair="${m.pairId}">${m.text}</button>`).join("")}
+            ${rightItems.map((m, i) => `<button type="button" class="m-item" style="width:100%; text-align:left;" id="mr-${i}" data-side="right" data-pair="${m.pairId}">${m.text}</button>`).join("")}
         </div>
     `;
 
-    leftItems.forEach((_, i) => {
-        const el = document.getElementById(`ml-${i}`);
-        el.onclick = () => {
-            if (el.classList.contains("matched")) return;
-            document.querySelectorAll("#match-container .m-item").forEach(x => x.classList.remove("selected"));
-            el.classList.add("selected");
-            selectedLeftEl = el;
-        };
-    });
+    const allBtns = [...wrap.querySelectorAll(".m-item")];
+    allBtns.forEach(btn => {
+        btn.onclick = () => {
+            if (btn.classList.contains("matched") || awardGiven) return;
 
-    rightItems.forEach((_, i) => {
-        const el = document.getElementById(`mr-${i}`);
-        el.onclick = () => {
-            if (el.classList.contains("matched")) return;
-            if (!selectedLeftEl) {
-                fb.style.display = "block";
-                fb.style.background = "#fefce8";
-                fb.style.color = "#854d0e";
-                fb.textContent = "Эхлээд зүүн баганаас нэг ойлголт сонгоно уу.";
+            // Хэрэв одоо сонгогдсон товчийг дахин дарвал сонголтыг цуцална
+            if (selectedBtn === btn) {
+                btn.classList.remove("selected");
+                selectedBtn = null;
                 return;
             }
-            if (selectedLeftEl.dataset.pair === el.dataset.pair) {
-                selectedLeftEl.classList.remove("selected");
-                selectedLeftEl.classList.add("matched");
-                selectedLeftEl.disabled = true;
-                el.classList.add("matched");
-                el.disabled = true;
-                selectedLeftEl = null;
-                matchedCount += 1;
 
-                fb.style.display = "block";
-                fb.style.background = "#ecfdf5";
-                fb.style.color = "#065f46";
-                fb.textContent = `✅ Зөв холболоо! (${matchedCount} / ${leftItems.length})`;
+            // Хэрэв өөр товч сонгогдсон бөгөөд эсрэг баганых байвал шалгана
+            if (selectedBtn && selectedBtn.dataset.side !== btn.dataset.side) {
+                const firstBtn = selectedBtn;
+                selectedBtn = null;
 
-                if (matchedCount === leftItems.length && !awardGiven) {
-                    awardGiven = true;
-                    fb.innerHTML = `🏆 Бүх хосыг амжилттай холболоо! (+20 XP)`;
-                    addXPAndLog(20, true, lesson.title, "Хос холбох тоглоом");
-                    advanceProgress();
-                    showToast("🏆 Хос холбох тоглоом дууслаа! +20 XP");
+                if (firstBtn.dataset.pair === btn.dataset.pair) {
+                    firstBtn.classList.remove("selected");
+                    firstBtn.classList.add("matched");
+                    firstBtn.disabled = true;
+
+                    btn.classList.remove("selected");
+                    btn.classList.add("matched");
+                    btn.disabled = true;
+
+                    matchedCount += 1;
+                    fb.style.display = "block";
+                    fb.style.background = "#ecfdf5";
+                    fb.style.color = "#065f46";
+                    fb.textContent = `✅ Зөв холболоо! (${matchedCount} / ${leftItems.length})`;
+
+                    if (matchedCount === leftItems.length) {
+                        awardGiven = true;
+                        fb.innerHTML = `🏆 Бүх хосыг амжилттай холболоо! (+20 XP)`;
+                        addXPAndLog(20, true, lesson.title, "Хос холбох тоглоом");
+                        advanceProgress();
+                        showToast("🏆 Хос холбох тоглоом дууслаа! +20 XP");
+                    }
+                } else {
+                    firstBtn.classList.remove("selected");
+                    firstBtn.classList.add("wrong");
+                    btn.classList.add("wrong");
+
+                    fb.style.display = "block";
+                    fb.style.background = "#fef2f2";
+                    fb.style.color = "#991b1b";
+                    fb.textContent = "❌ Тохирохгүй байна. Дахин өөр хос сонгож холбоорой!";
+
+                    setTimeout(() => {
+                        firstBtn.classList.remove("wrong");
+                        btn.classList.remove("wrong");
+                    }, 450);
                 }
-            } else {
-                el.classList.add("wrong");
-                fb.style.display = "block";
-                fb.style.background = "#fef2f2";
-                fb.style.color = "#991b1b";
-                fb.textContent = "❌ Энэ тодорхойлолт таарахгүй байна. Дахин оролдоорой!";
-                setTimeout(() => {
-                    el.classList.remove("wrong");
-                    if (selectedLeftEl) selectedLeftEl.classList.remove("selected");
-                    selectedLeftEl = null;
-                }, 450);
+                return;
             }
+
+            // Эхний товч сонгох эсвэл ижил баганын өөр товч руу шилжих
+            allBtns.forEach(x => x.classList.remove("selected"));
+            btn.classList.add("selected");
+            selectedBtn = btn;
         };
     });
 }
@@ -1784,7 +1840,7 @@ function openScoreboard() {
         summaryBox.style.display = "block";
         summaryBox.innerHTML = `
             <div class="admin-summary-strip">
-                <div class="admin-stat-box"><span>Нийт сурагч</span><strong>${totalStudents}</strong></div>
+                <div class="admin-stat-box"><span>Нэвтэрсэн нийт сурагч</span><strong>${totalStudents}</strong></div>
                 <div class="admin-stat-box"><span>Дундаж гүйцэтгэлийн оноо</span><strong>${avgXp} XP</strong></div>
                 <div class="admin-stat-box"><span>Хамгийн өндөр оноо</span><strong>${topScore} XP</strong></div>
             </div>
@@ -1808,7 +1864,7 @@ function openScoreboard() {
                         <td>${r.correctCount} / ${r.answered}</td>
                         <td>
                             <ul class="detail-log">
-                                ${r.logs.slice(0, 4).map(lg => `<li>${lg}</li>`).join("") || "<li>—</li>"}
+                                ${r.logs.slice(0, 6).map(lg => `<li>${lg}</li>`).join("") || "<li>—</li>"}
                             </ul>
                         </td>
                     </tr>
@@ -1841,17 +1897,23 @@ function openScoreboard() {
         return;
     }
 
+    // Сурагчийн хэсэг: зөвхөн тухайн сурагчийн өөрийн оноог харуулна
     summaryBox.style.display = "none";
-    const studentRows = records.length ? records.map((r, i) => `
+    const myRec = currentUser ? getStudentRecord(currentUser.name, currentUser.className) : null;
+    const myRow = myRec ? `
         <tr>
-            <td>${i + 1}</td>
-            <td><strong>${r.name}</strong></td>
-            <td>${r.className}</td>
-            <td><strong>${r.xp} XP</strong></td>
-            <td>${r.correctCount} / ${r.answered}</td>
-            <td>${r.logs[0] || "—"}</td>
+            <td>1</td>
+            <td><strong>${myRec.name}</strong></td>
+            <td>${myRec.className}</td>
+            <td><strong>${myRec.xp} XP</strong></td>
+            <td>${myRec.correctCount} / ${myRec.answered}</td>
+            <td>
+                <ul class="detail-log">
+                    ${myRec.logs.slice(0, 6).map(lg => `<li>${lg}</li>`).join("") || "<li>—</li>"}
+                </ul>
+            </td>
         </tr>
-    `).join("") : `<tr><td colspan="6" style="text-align:center; color:#6b7280;">Бүртгэл байхгүй байна.</td></tr>`;
+    ` : `<tr><td colspan="6" style="text-align:center; color:#6b7280;">Онооны тэмдэглэл алга байна.</td></tr>`;
 
     contentBox.innerHTML = `
         <div style="overflow-x:auto;">
@@ -1859,20 +1921,21 @@ function openScoreboard() {
                 <thead>
                     <tr>
                         <th>#</th>
-                        <th>Сурагч</th>
+                        <th>Миний нэр</th>
                         <th>Анги</th>
-                        <th>XP</th>
+                        <th>Миний XP</th>
                         <th>Зөв хариулт</th>
-                        <th>Сүүлийн тэмдэглэл</th>
+                        <th>Миний гүйцэтгэсэн даалгаврууд</th>
                     </tr>
                 </thead>
-                <tbody>${studentRows}</tbody>
+                <tbody>${myRow}</tbody>
             </table>
         </div>
     `;
 }
 
 function downloadCSV() {
+    if (currentUser?.role !== "admin") return;
     const records = getRecords();
     const rows = [["Нэр", "Анги", "XP", "Зөв хариулт", "Нийт оролдлого"]];
     records.forEach(r => rows.push([r.name, r.className, r.xp, r.correctCount, r.answered]));
