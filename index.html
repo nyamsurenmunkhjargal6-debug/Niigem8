@@ -49,6 +49,7 @@
         .xp { background: #fef3c7; color: #b45309; }
         .streak { background: #fee2e2; color: #b91c1c; }
         .user-badge { background: #e0e7ff; color: #3730a3; }
+        .admin-badge { background: #dcfce7; color: #166534; }
 
         .container {
             max-width: 1040px;
@@ -66,6 +67,29 @@
             text-align: center;
         }
         .login-card h2 { margin-top: 0; color: #3730a3; }
+        .mode-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            background: #f3f4f6;
+            padding: 6px;
+            border-radius: 12px;
+            margin-bottom: 18px;
+        }
+        .mode-tab {
+            padding: 9px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            background: transparent;
+            color: #4b5563;
+        }
+        .mode-tab.active {
+            background: #ffffff;
+            color: #4f46e5;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+        }
         .input-group { text-align: left; margin-bottom: 14px; }
         .input-group label {
             display: block;
@@ -125,6 +149,41 @@
             align-items: center;
             flex-wrap: wrap;
             gap: 15px;
+        }
+
+        .live-board {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 18px 22px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            border-left: 5px solid #10b981;
+        }
+        .live-board-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .live-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .live-pill {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 7px 12px;
+            border-radius: 999px;
+            font-size: 0.86rem;
+            font-weight: 600;
+        }
+        .live-pill.top1 {
+            background: #fef3c7;
+            border-color: #f59e0b;
+            color: #92400e;
         }
 
         .filter-bar {
@@ -188,6 +247,7 @@
         .btn-secondary:hover { background: #059669; }
         .btn-sub { background: #f3f4f6; color: #1f2937; width: 100%; border: 1px solid #d1d5db; }
         .btn-sub:hover { background: #e5e7eb; }
+        .btn-danger { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; width: auto; }
         .btn-light { background: rgba(255,255,255,0.2); color: white; border: 1px solid rgba(255,255,255,0.45); width: auto; }
         .btn-light:hover { background: rgba(255,255,255,0.3); }
 
@@ -264,14 +324,21 @@
             width: 100%;
             border-collapse: collapse;
             margin-top: 12px;
-            font-size: 0.92rem;
+            font-size: 0.9rem;
         }
         th, td {
             border-bottom: 1px solid #e5e7eb;
-            padding: 11px 10px;
+            padding: 10px 9px;
             text-align: left;
+            vertical-align: top;
         }
         th { background: #f8fafc; color: #374151; font-weight: 700; }
+        .ans-log-list {
+            margin: 0;
+            padding-left: 16px;
+            font-size: 0.82rem;
+            color: #374151;
+        }
     </style>
 </head>
 <body>
@@ -288,36 +355,55 @@
 
 <div class="container" id="login-screen">
     <div class="login-card">
-        <h2>📱 QR Код Уншуулж Нэвтрэх</h2>
-        <p style="color:#6b7280; font-size:0.92rem;">
-            Ангиа сонгож, нэрээ бичээд ээлжит хичээлийн тоглоомд нэвтэрнэ үү.
-        </p>
+        <h2>📱 Нэвтрэх хэсэг</h2>
 
-        <div class="input-group">
-            <label for="class-select">Анги сонгох</label>
-            <select id="class-select" onchange="refreshTeacherQRIfOpen()">
-                <option value="8А" data-token="NIIGEM8-8A">8А анги</option>
-                <option value="8Б" data-token="NIIGEM8-8B">8Б анги</option>
-                <option value="8В" data-token="NIIGEM8-8C">8В анги</option>
-                <option value="8Г" data-token="NIIGEM8-8D">8Г анги</option>
-            </select>
+        <div class="mode-tabs">
+            <button type="button" class="mode-tab active" id="tab-student" onclick="switchLoginTab('student')">🎓 Сурагч нэвтрэх</button>
+            <button type="button" class="mode-tab" id="tab-admin" onclick="switchLoginTab('admin')">🛡️ Админ эрх</button>
         </div>
 
-        <div class="input-group">
-            <label for="student-name">Сурагчийн нэр</label>
-            <input type="text" id="student-name" placeholder="Жишээ: Анужин">
+        <div id="student-login-form">
+            <p style="color:#6b7280; font-size:0.92rem;">
+                Ангиа сонгож, нэрээ бичээд ээлжит хичээлийн тоглоомд нэвтэрнэ үү.
+            </p>
+
+            <div class="input-group">
+                <label for="class-select">Анги сонгох</label>
+                <select id="class-select" onchange="refreshTeacherQRIfOpen()">
+                    <option value="8А" data-token="NIIGEM8-8A">8А анги</option>
+                    <option value="8Б" data-token="NIIGEM8-8B">8Б анги</option>
+                    <option value="8В" data-token="NIIGEM8-8C">8В анги</option>
+                    <option value="8Г" data-token="NIIGEM8-8D">8Г анги</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label for="student-name">Сурагчийн нэр</label>
+                <input type="text" id="student-name" placeholder="Жишээ: Анужин">
+            </div>
+
+            <div class="input-group">
+                <label for="qr-token-input">QR код доторх нэвтрэх түлхүүр</label>
+                <input type="text" id="qr-token-input" placeholder="QR уншуулах эсвэл NIIGEM8-8A гэж бичнэ үү">
+            </div>
+
+            <button class="btn btn-secondary" onclick="toggleScanner()">📷 Камераар QR код уншуулах</button>
+            <div id="qr-reader"></div>
+
+            <button class="btn btn-primary" onclick="loginWithToken()">✅ Нэвтрэх</button>
+            <button class="btn btn-sub" onclick="toggleTeacherQR()">🔑 Сонгосон ангийн QR код харуулах</button>
         </div>
 
-        <div class="input-group">
-            <label for="qr-token-input">QR код доторх нэвтрэх түлхүүр</label>
-            <input type="text" id="qr-token-input" placeholder="QR уншуулах эсвэл NIIGEM8-8A гэж бичнэ үү">
+        <div id="admin-login-form" style="display:none;">
+            <p style="color:#6b7280; font-size:0.92rem;">
+                Админ эрхээр нэвтэрч сурагчдын илгээсэн хариулт, оноо, дүнг хянана уу.
+            </p>
+            <div class="input-group">
+                <label for="admin-pass-input">Админ нууц үг</label>
+                <input type="password" id="admin-pass-input" placeholder="Нууц үг (жишээ: ADMIN8)">
+            </div>
+            <button class="btn btn-primary" onclick="loginAsAdmin()">🛡️ Админ эрхээр нэвтрэх</button>
         </div>
-
-        <button class="btn btn-secondary" onclick="toggleScanner()">📷 Камераар QR код уншуулах</button>
-        <div id="qr-reader"></div>
-
-        <button class="btn btn-primary" onclick="loginWithToken()">✅ Нэвтрэх</button>
-        <button class="btn btn-sub" onclick="toggleTeacherQR()">🔑 Сонгосон ангийн QR код харуулах</button>
 
         <div class="err-msg" id="login-err"></div>
 
@@ -341,7 +427,15 @@
                 <h2 id="welcome-heading">Нийгэм судлал 8-р ангийн ээлжит хичээлийн тоглоом</h2>
                 <p id="welcome-sub" style="margin:6px 0 0 0; opacity:0.95;">Ээлжит хичээл бүрээр тест болон тохиолдол/холбох тоглоом тоглоорой.</p>
             </div>
-            <button class="btn btn-light" onclick="openScoreboard()">📊 Сурагчдын үр дүн</button>
+            <button class="btn btn-light" id="scoreboard-nav-btn" onclick="openScoreboard()">📊 Оноо ба хариултын самбар</button>
+        </div>
+
+        <div class="live-board" id="live-peer-board">
+            <div class="live-board-header">
+                <strong>🏆 Нэгдсэн онооны самбар (Нэвтэрсэн сурагчдын оноо)</strong>
+                <span style="font-size:0.82rem; color:#6b7280;" id="live-count-label">0 сурагч</span>
+            </div>
+            <div class="live-pills" id="live-peer-pills"></div>
         </div>
 
         <div class="filter-bar" id="filter-bar">
@@ -366,21 +460,15 @@
     <div id="scoreboard-area">
         <div class="top-bar">
             <button class="btn btn-sub" style="width:auto; margin:0;" onclick="goHome()">← Буцах</button>
-            <strong>📊 Сурагчдын онооны хүснэгт</strong>
-            <button class="btn btn-secondary" style="width:auto; margin:0;" onclick="downloadCSV()">⬇️ CSV татах</button>
+            <strong id="scoreboard-title">📊 Сурагчдын оноо ба үр дүн</strong>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn btn-secondary" style="width:auto; margin:0;" onclick="downloadCSV()">⬇️ CSV татах</button>
+                <button class="btn btn-danger" id="clear-log-btn" style="display:none; margin:0;" onclick="clearAllStudentLogs()">🗑️ Бүртгэл цэвэрлэх</button>
+            </div>
         </div>
         <div style="overflow-x:auto;">
             <table>
-                <thead>
-                    <tr>
-                        <th>#</th>
-                        <th>Нэр</th>
-                        <th>Анги</th>
-                        <th>Оноо (XP)</th>
-                        <th>Дараалал</th>
-                        <th>Дууссан тоглоом</th>
-                    </tr>
-                </thead>
+                <thead id="scoreboard-thead"></thead>
                 <tbody id="scoreboard-body"></tbody>
             </table>
         </div>
@@ -394,6 +482,8 @@ const CLASS_TOKENS = {
     "8В": "NIIGEM8-8C",
     "8Г": "NIIGEM8-8D"
 };
+
+const ADMIN_PASSCODE = "ADMIN8";
 
 const lessons = [
     {
@@ -614,7 +704,9 @@ const lessons = [
     }
 ];
 
-let studentsLog = JSON.parse(localStorage.getItem("niigem8LessonsLog") || "[]");
+const STORAGE_KEY = "niigem8LessonsLog";
+let studentsLog = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+let isAdmin = false;
 let currentStudent = null;
 let activeFilter = "ALL";
 let curLesson = null;
@@ -623,8 +715,34 @@ let score = 0;
 let html5QrCode = null;
 let scannerRunning = false;
 
+window.addEventListener("storage", (e) => {
+    if (e.key === STORAGE_KEY) {
+        studentsLog = JSON.parse(e.newValue || "[]");
+        renderLivePeerBoard();
+        if (document.getElementById("scoreboard-area").style.display === "block") {
+            renderScoreboardTable();
+        }
+    }
+});
+
+function switchLoginTab(mode) {
+    hideLoginError();
+    const isAdminTab = mode === "admin";
+    document.getElementById("tab-student").classList.toggle("active", !isAdminTab);
+    document.getElementById("tab-admin").classList.toggle("active", isAdminTab);
+    document.getElementById("student-login-form").style.display = isAdminTab ? "none" : "block";
+    document.getElementById("admin-login-form").style.display = isAdminTab ? "block" : "none";
+}
+
 function saveStudentsLog() {
-    localStorage.setItem("niigem8LessonsLog", JSON.stringify(studentsLog));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(studentsLog));
+    renderLivePeerBoard();
+}
+
+function appendAnswerRecord(recordItem) {
+    if (!currentStudent) return;
+    currentStudent.answers.push(recordItem);
+    syncCurrentStudentToLog();
 }
 
 function syncCurrentStudentToLog() {
@@ -637,11 +755,20 @@ function syncCurrentStudentToLog() {
         className: currentStudent.className,
         xp: currentStudent.xp,
         streak: currentStudent.streak,
-        doneTasks: Array.from(currentStudent.doneTasks)
+        doneTasks: Array.from(currentStudent.doneTasks),
+        answers: currentStudent.answers || [],
+        updatedAt: new Date().toLocaleTimeString("mn-MN", { hour: "2-digit", minute: "2-digit" })
     };
     if (idx >= 0) studentsLog[idx] = record;
     else studentsLog.push(record);
     saveStudentsLog();
+}
+
+function getGradeByXP(xpVal) {
+    if (xpVal >= 160) return "A (Онц)";
+    if (xpVal >= 100) return "B (Сайн)";
+    if (xpVal >= 50) return "C (Дунд)";
+    return "Эхэлж буй";
 }
 
 function showLoginError(msg) {
@@ -731,6 +858,7 @@ function loginWithToken() {
         return;
     }
 
+    isAdmin = false;
     const existing = studentsLog.find(
         s => s.name.toLowerCase() === nameVal.toLowerCase() && s.className === cls
     );
@@ -740,27 +868,60 @@ function loginWithToken() {
         className: cls,
         xp: existing ? existing.xp : 0,
         streak: existing ? existing.streak : 0,
-        doneTasks: new Set(existing ? existing.doneTasks : [])
+        doneTasks: new Set(existing ? existing.doneTasks : []),
+        answers: existing && Array.isArray(existing.answers) ? existing.answers : []
     };
 
     syncCurrentStudentToLog();
-    document.getElementById("user-text").innerText = `👤 ${currentStudent.name} (${currentStudent.className})`;
+    const badgeEl = document.getElementById("user-text");
+    badgeEl.className = "badge user-badge";
+    badgeEl.innerText = `👤 ${currentStudent.name} (${currentStudent.className})`;
     document.getElementById("logout-btn").style.display = "inline-block";
+    document.getElementById("clear-log-btn").style.display = "none";
     document.getElementById("welcome-heading").innerText = `Сайн байна уу, ${currentStudent.name}!`;
     document.getElementById("welcome-sub").innerText = `${currentStudent.className} ангийн Нийгэм судлалын ээлжит хичээлийн даалгавар`;
     document.getElementById("login-screen").style.display = "none";
     document.getElementById("app-main").style.display = "block";
     updateStats();
+    renderLivePeerBoard();
+    renderLessons();
+}
+
+function loginAsAdmin() {
+    hideLoginError();
+    const pass = document.getElementById("admin-pass-input").value.trim();
+    if (pass !== ADMIN_PASSCODE) {
+        showLoginError("Админ нууц үг буруу байна.");
+        return;
+    }
+
+    isAdmin = true;
+    currentStudent = null;
+    const badgeEl = document.getElementById("user-text");
+    badgeEl.className = "badge admin-badge";
+    badgeEl.innerText = "🛡️ Админ";
+    document.getElementById("logout-btn").style.display = "inline-block";
+    document.getElementById("clear-log-btn").style.display = "inline-block";
+    document.getElementById("welcome-heading").innerText = "Админ хяналтын самбар";
+    document.getElementById("welcome-sub").innerText = "Сурагчдын илгээсэн хариулт, оноо, дүнг харах болон бүх хичээлийг шалгах";
+    document.getElementById("login-screen").style.display = "none";
+    document.getElementById("app-main").style.display = "block";
+    updateStats();
+    renderLivePeerBoard();
     renderLessons();
 }
 
 function logout() {
+    isAdmin = false;
     currentStudent = null;
-    document.getElementById("user-text").innerText = "👤 Зочин";
+    const badgeEl = document.getElementById("user-text");
+    badgeEl.className = "badge user-badge";
+    badgeEl.innerText = "👤 Зочин";
     document.getElementById("logout-btn").style.display = "none";
     document.getElementById("app-main").style.display = "none";
     document.getElementById("login-screen").style.display = "block";
     document.getElementById("qr-token-input").value = "";
+    document.getElementById("admin-pass-input").value = "";
     updateStats();
 }
 
@@ -769,6 +930,26 @@ function updateStats() {
     const streak = currentStudent ? currentStudent.streak : 0;
     document.getElementById("xp-text").innerText = `⭐ ${xp} XP`;
     document.getElementById("streak-text").innerText = `🔥 ${streak} Дараалал`;
+}
+
+function renderLivePeerBoard() {
+    const pillsEl = document.getElementById("live-peer-pills");
+    const countEl = document.getElementById("live-count-label");
+    if (!pillsEl || !countEl) return;
+
+    const sorted = [...studentsLog].sort((a, b) => b.xp - a.xp);
+    countEl.innerText = `${sorted.length} сурагч нэвтэрсэн`;
+
+    if (!sorted.length) {
+        pillsEl.innerHTML = `<span style="color:#6b7280; font-size:0.88rem;">Одоогоор нэвтэрсэн сурагч алга байна.</span>`;
+        return;
+    }
+
+    pillsEl.innerHTML = sorted.map((s, i) => {
+        const medal = i === 0 ? "🥇 " : i === 1 ? "🥈 " : i === 2 ? "🥉 " : `#${i + 1} `;
+        const isMe = currentStudent && currentStudent.name === s.name && currentStudent.className === s.className;
+        return `<div class="live-pill ${i === 0 ? "top1" : ""}">${medal}${s.name} (${s.className}) — <strong>${s.xp} XP</strong>${isMe ? " • Та" : ""}</div>`;
+    }).join("");
 }
 
 function setUnitFilter(unitCode, btnEl) {
@@ -782,6 +963,7 @@ function goHome() {
     document.getElementById("game-area").style.display = "none";
     document.getElementById("scoreboard-area").style.display = "none";
     document.getElementById("home-area").style.display = "block";
+    renderLivePeerBoard();
     renderLessons();
 }
 
@@ -789,31 +971,99 @@ function openScoreboard() {
     document.getElementById("home-area").style.display = "none";
     document.getElementById("game-area").style.display = "none";
     document.getElementById("scoreboard-area").style.display = "block";
+    renderScoreboardTable();
+}
 
+function renderScoreboardTable() {
+    const thead = document.getElementById("scoreboard-thead");
     const tbody = document.getElementById("scoreboard-body");
+    const titleEl = document.getElementById("scoreboard-title");
     const sorted = [...studentsLog].sort((a, b) => b.xp - a.xp);
-    if (!sorted.length) {
-        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#6b7280;">Одоогоор бүртгэлтэй сурагч алга.</td></tr>`;
-        return;
-    }
 
-    tbody.innerHTML = sorted.map((s, idx) => `
-        <tr>
-            <td>${idx + 1}</td>
-            <td><strong>${s.name}</strong></td>
-            <td>${s.className}</td>
-            <td><strong>${s.xp} XP</strong></td>
-            <td>🔥 ${s.streak}</td>
-            <td>${s.doneTasks.length} тоглоом</td>
-        </tr>
-    `).join("");
+    if (isAdmin) {
+        titleEl.innerText = "🛡️ Админ самбар: Сурагчдын хариулт, оноо ба дүн";
+        thead.innerHTML = `
+            <tr>
+                <th>#</th>
+                <th>Сурагч</th>
+                <th>Анги</th>
+                <th>Оноо (XP)</th>
+                <th>Дүн</th>
+                <th>Дууссан тоглоом</th>
+                <th>Илгээсэн хариултууд</th>
+            </tr>
+        `;
+        if (!sorted.length) {
+            tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:#6b7280;">Одоогоор сурагчийн мэдээлэл алга.</td></tr>`;
+            return;
+        }
+        tbody.innerHTML = sorted.map((s, idx) => {
+            const ansList = (s.answers && s.answers.length)
+                ? `<ul class="ans-log-list">${s.answers.slice(-6).map(a => `<li><strong>[${a.lesson}]</strong> ${a.chosen} — ${a.isCorrect ? "✅ Зөв" : "❌ Буруу"}</li>`).join("")}</ul>`
+                : `<span style="color:#9ca3af; font-size:0.82rem;">Хариулт илгээгээгүй</span>`;
+            return `
+                <tr>
+                    <td>${idx + 1}</td>
+                    <td><strong>${s.name}</strong></td>
+                    <td>${s.className}</td>
+                    <td><strong>${s.xp} XP</strong></td>
+                    <td><strong>${getGradeByXP(s.xp)}</strong></td>
+                    <td>${s.doneTasks.length} тоглоом</td>
+                    <td>${ansList}</td>
+                </tr>
+            `;
+        }).join("");
+    } else {
+        titleEl.innerText = "🏆 Сурагчдын онооны самбар";
+        thead.innerHTML = `
+            <tr>
+                <th>#</th>
+                <th>Нэр</th>
+                <th>Анги</th>
+                <th>Оноо (XP)</th>
+                <th>Дараалал</th>
+                <th>Дууссан тоглоом</th>
+            </tr>
+        `;
+        if (!sorted.length) {
+            tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#6b7280;">Одоогоор бүртгэлтэй сурагч алга.</td></tr>`;
+            return;
+        }
+        tbody.innerHTML = sorted.map((s, idx) => `
+            <tr>
+                <td>${idx + 1}</td>
+                <td><strong>${s.name}</strong></td>
+                <td>${s.className}</td>
+                <td><strong>${s.xp} XP</strong></td>
+                <td>🔥 ${s.streak}</td>
+                <td>${s.doneTasks.length} тоглоом</td>
+            </tr>
+        `).join("");
+    }
+}
+
+function clearAllStudentLogs() {
+    if (!isAdmin) return;
+    if (confirm("Бүх сурагчийн оноо болон хариултын түүхийг устгах уу?")) {
+        studentsLog = [];
+        saveStudentsLog();
+        renderScoreboardTable();
+    }
 }
 
 function downloadCSV() {
     if (!studentsLog.length) return;
-    const rows = [["Нэр", "Анги", "XP", "Дараалал", "Дууссан тоглоом"]];
+    const rows = [["Нэр", "Анги", "XP", "Дүн", "Дараалал", "Дууссан тоглоом", "Хариултын тоо"]];
     studentsLog.forEach(s => {
-        rows.push([s.name, s.className, s.xp, s.streak, s.doneTasks.join(" | ")]);
+        rows.push([
+            s.name,
+            s.className,
+            s.xp,
+            getGradeByXP(s.xp),
+            s.streak,
+            s.doneTasks.join(" | "),
+            (s.answers || []).length
+        ]);
     });
     const csvContent = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
     const blob = new Blob(["\uFEFF" + csvContent], { type: "text/csv;charset=utf-8;" });
@@ -882,28 +1132,42 @@ function showQ() {
 function pickAns(i) {
     const item = curLesson.quiz[qIdx];
     const fb = document.getElementById("fb");
+    const isRight = i === item.ans;
+
     for (let k = 0; k < item.opts.length; k++) {
         const b = document.getElementById("o-" + k);
         b.disabled = true;
         if (k === item.ans) b.classList.add("correct");
     }
-    if (i === item.ans) {
-        score++;
-        currentStudent.streak++;
-        const gain = 20 + currentStudent.streak * 2;
-        currentStudent.xp += gain;
-        fb.style.background = "#ecfdf5";
-        fb.style.color = "#065f46";
-        fb.innerHTML = `<strong>Зөв! (+${gain} XP)</strong><br>${item.exp}`;
+
+    if (currentStudent) {
+        if (isRight) {
+            score++;
+            currentStudent.streak++;
+            const gain = 20 + currentStudent.streak * 2;
+            currentStudent.xp += gain;
+            fb.style.background = "#ecfdf5";
+            fb.style.color = "#065f46";
+            fb.innerHTML = `<strong>Зөв! (+${gain} XP)</strong><br>${item.exp}`;
+        } else {
+            document.getElementById("o-" + i).classList.add("wrong");
+            currentStudent.streak = 0;
+            fb.style.background = "#fef2f2";
+            fb.style.color = "#991b1b";
+            fb.innerHTML = `<strong>Буруу байна.</strong><br>${item.exp}`;
+        }
+        appendAnswerRecord({
+            lesson: curLesson.title,
+            chosen: item.opts[i],
+            isCorrect: isRight
+        });
+        updateStats();
     } else {
-        document.getElementById("o-" + i).classList.add("wrong");
-        currentStudent.streak = 0;
-        fb.style.background = "#fef2f2";
-        fb.style.color = "#991b1b";
-        fb.innerHTML = `<strong>Буруу байна.</strong><br>${item.exp}`;
+        fb.style.background = isRight ? "#ecfdf5" : "#fef2f2";
+        fb.style.color = isRight ? "#065f46" : "#991b1b";
+        fb.innerHTML = `<strong>${isRight ? "Зөв!" : "Буруу байна."} (Админ харах горим)</strong><br>${item.exp}`;
     }
-    syncCurrentStudentToLog();
-    updateStats();
+
     fb.style.display = "block";
     document.getElementById("next-btn").style.display = "inline-block";
 }
@@ -913,7 +1177,7 @@ function nextQ() {
     if (qIdx < curLesson.quiz.length) {
         showQ();
     } else {
-        if (score >= 1) {
+        if (currentStudent && score >= 1) {
             currentStudent.doneTasks.add(`${curLesson.id}_quiz`);
             syncCurrentStudentToLog();
         }
@@ -981,14 +1245,22 @@ function checkMatch() {
         dEl.classList.remove("selected");
         tEl.classList.add("matched");
         dEl.classList.add("matched");
-        currentStudent.xp += 15;
-        currentStudent.streak++;
         matchedPairs++;
-        syncCurrentStudentToLog();
-        updateStats();
+        if (currentStudent) {
+            currentStudent.xp += 15;
+            currentStudent.streak++;
+            appendAnswerRecord({
+                lesson: curLesson.title + " (Холбох)",
+                chosen: curLesson.match[selT].t,
+                isCorrect: true
+            });
+            updateStats();
+        }
         if (matchedPairs === curLesson.match.length) {
-            currentStudent.doneTasks.add(`${curLesson.id}_match`);
-            syncCurrentStudentToLog();
+            if (currentStudent) {
+                currentStudent.doneTasks.add(`${curLesson.id}_match`);
+                syncCurrentStudentToLog();
+            }
             setTimeout(() => {
                 document.getElementById("game-body").innerHTML = `
                     <div style="text-align:center; padding:20px;">
@@ -1000,9 +1272,15 @@ function checkMatch() {
             }, 400);
         }
     } else {
-        currentStudent.streak = 0;
-        syncCurrentStudentToLog();
-        updateStats();
+        if (currentStudent) {
+            currentStudent.streak = 0;
+            appendAnswerRecord({
+                lesson: curLesson.title + " (Холбох)",
+                chosen: curLesson.match[selT].t,
+                isCorrect: false
+            });
+            updateStats();
+        }
         setTimeout(() => {
             tEl.classList.remove("selected");
             dEl.classList.remove("selected");
