@@ -89,6 +89,16 @@
             color: #4f46e5;
             box-shadow: 0 2px 6px rgba(0,0,0,0.06);
         }
+        .door-preview {
+            background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+            border: 2px dashed #6366f1;
+            border-radius: 14px;
+            padding: 14px 16px;
+            margin-bottom: 16px;
+            font-size: 0.9rem;
+            color: #312e81;
+            font-weight: 600;
+        }
         .input-group { text-align: left; margin-bottom: 14px; }
         .input-group label {
             display: block;
@@ -136,6 +146,46 @@
             margin-top: 10px;
             display: none;
         }
+
+        /* Хаалга нээх хөдөлгөөнт дэлгэц */
+        .door-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(30, 27, 75, 0.85);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 300;
+            padding: 20px;
+        }
+        .door-box {
+            background: #ffffff;
+            border-radius: 22px;
+            padding: 32px 28px;
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+        }
+        .door-icon {
+            font-size: 4rem;
+            display: inline-block;
+            transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .door-icon.open {
+            transform: scale(1.22) rotate(-14deg);
+        }
+        .door-title {
+            margin: 12px 0 6px 0;
+            color: #3730a3;
+            font-size: 1.3rem;
+        }
+        .door-sub {
+            margin: 0;
+            color: #4b5563;
+            font-size: 0.95rem;
+        }
+
         .hero {
             background: linear-gradient(120deg, #4f46e5, #6366f1);
             color: white;
@@ -221,12 +271,12 @@
         .card p { font-size: 0.87rem; color: #6b7280; line-height: 1.45; margin-top: 0; }
         .btn {
             margin-top: 8px;
-            padding: 10px 14px;
+            padding: 11px 14px;
             border: none;
             border-radius: 10px;
             font-weight: 600;
             cursor: pointer;
-            font-size: 0.88rem;
+            font-size: 0.9rem;
             transition: transform 0.12s ease;
         }
         .btn:active { transform: scale(0.98); }
@@ -433,6 +483,12 @@
             .match-wrap { grid-template-columns: 1fr; }
             .tf-row { grid-template-columns: 1fr; }
         }
+        .m-col-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #4b5563;
+            margin-bottom: 8px;
+        }
         .m-item {
             padding: 14px;
             border: 2px solid #e5e7eb;
@@ -442,9 +498,24 @@
             font-weight: 600;
             background: #fff;
             font-size: 0.92rem;
+            transition: border-color 0.15s ease, background 0.15s ease;
         }
-        .m-item.selected { border-color: #4f46e5; background: #eef2ff; }
-        .m-item.matched { border-color: #10b981; background: #d1fae5; color: #065f46; cursor: default; }
+        .m-item:hover:not(.matched) {
+            border-color: #818cf8;
+            background: #f8fafc;
+        }
+        .m-item.selected {
+            border-color: #4f46e5 !important;
+            background: #e0e7ff !important;
+            color: #1e1b4b;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+        }
+        .m-item.matched {
+            border-color: #10b981 !important;
+            background: #d1fae5 !important;
+            color: #065f46;
+            cursor: default;
+        }
 
         .complete-banner {
             display: none;
@@ -475,7 +546,7 @@
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
             gap: 12px;
-            margin-bottom: 16px;
+            margin-bottom: 18px;
         }
         .admin-stat-box {
             background: #f8fafc;
@@ -493,7 +564,37 @@
             font-size: 1.2rem;
             color: #3730a3;
         }
-        table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.9rem; }
+        .class-group-card {
+            border: 1.5px solid #c7d2fe;
+            border-radius: 14px;
+            padding: 16px 18px;
+            margin-bottom: 18px;
+            background: #fcfcff;
+        }
+        .class-group-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e0e7ff;
+        }
+        .class-group-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #3730a3;
+        }
+        .class-group-meta {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #047857;
+            background: #ecfdf5;
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+        table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.9rem; }
         th, td { border-bottom: 1px solid #e5e7eb; padding: 10px 9px; text-align: left; vertical-align: top; }
         th { background: #f8fafc; color: #374151; font-weight: 700; }
         .score-pill {
@@ -517,6 +618,14 @@
 
 <div class="pop-toast" id="pop-toast">🎉 +15 XP!</div>
 
+<div class="door-overlay" id="door-overlay">
+    <div class="door-box">
+        <div class="door-icon" id="door-icon">🚪</div>
+        <h3 class="door-title" id="door-title">Даалгаврын хаалга нээгдэж байна...</h3>
+        <p class="door-sub" id="door-sub">Судлаачийн эрэл хайгуул эхэллээ!</p>
+    </div>
+</div>
+
 <header>
     <div class="brand" onclick="goHome()">📘 Нийгэм Судлал 8 — Ээлжит Хичээлийн Тоглоом</div>
     <div class="stats">
@@ -530,14 +639,16 @@
 
 <div class="container" id="login-screen">
     <div class="login-card">
-        <h2>📱 Нэвтрэх хэсэг</h2>
+        <h2>🚪 Даалгаврын хаалга нээх хэсэг</h2>
         <div class="mode-tabs">
             <button type="button" class="mode-tab active" id="tab-student" onclick="switchLoginTab('student')">🎓 Сурагч нэвтрэх</button>
             <button type="button" class="mode-tab" id="tab-admin" onclick="switchLoginTab('admin')">🛡️ Админ эрх</button>
         </div>
 
         <div id="student-login-form">
-            <p style="color:#6b7280; font-size:0.92rem;">Ангиа сонгож, нэрээ бичээд ээлжит хичээлийн тоглоомд нэвтэрнэ үү.</p>
+            <div class="door-preview">
+                ✨ Нэвтрэх код шаардлагагүй! Ангиа сонгоод нэрээ бичээд шууд хаалгаа нээж даалгавартаа ороорой.
+            </div>
             <div class="input-group">
                 <label for="class-select">Анги сонгох</label>
                 <select id="class-select" onchange="refreshTeacherQRIfOpen()">
@@ -551,23 +662,23 @@
                 <label for="student-name">Сурагчийн нэр</label>
                 <input type="text" id="student-name" placeholder="Жишээ: Анужин">
             </div>
-            <div class="input-group">
+            <div class="input-group" style="display:none;">
                 <label for="qr-token-input">QR код доторх нэвтрэх түлхүүр</label>
-                <input type="text" id="qr-token-input" placeholder="QR уншуулах эсвэл ангийн түлхүүрээ бичнэ үү">
+                <input type="text" id="qr-token-input" placeholder="Нэвтрэх кодгүй нэвтэрнэ">
             </div>
-            <button class="btn btn-secondary" onclick="toggleScanner()">📷 Камераар QR код уншуулах</button>
+            <button type="button" class="btn btn-primary" onclick="loginWithToken()">🚪 Хаалга нээж даалгаварт орох</button>
+            <button type="button" class="btn btn-secondary" onclick="toggleScanner()">📷 Камераар QR код уншуулах</button>
             <div id="qr-reader"></div>
-            <button class="btn btn-primary" onclick="loginWithToken()">✅ Нэвтрэх</button>
-            <button class="btn btn-sub" onclick="toggleTeacherQR()">🔑 Сонгосон ангийн QR код харуулах</button>
+            <button type="button" class="btn btn-sub" onclick="toggleTeacherQR()">🔑 Сонгосон ангийн QR код харуулах</button>
         </div>
 
         <div id="admin-login-form" style="display:none;">
-            <p style="color:#6b7280; font-size:0.92rem;">Админ эрхээр нэвтэрч сурагчдын даалгавар гүйцэтгэлийн оноо, явцыг хянана уу.</p>
+            <p style="color:#6b7280; font-size:0.92rem;">Админ эрхээр нэвтэрч анги ангиар ялгарсан сурагчдын даалгавар гүйцэтгэлийн оноог хянана уу.</p>
             <div class="input-group">
                 <label for="admin-pass-input">Админ нууц код</label>
                 <input type="password" id="admin-pass-input" placeholder="Нууц кодоо оруулна уу">
             </div>
-            <button class="btn btn-primary" onclick="loginAsAdmin()">🛡️ Админ эрхээр нэвтрэх</button>
+            <button type="button" class="btn btn-primary" onclick="loginAsAdmin()">🛡️ Админ эрхээр нэвтрэх</button>
         </div>
 
         <div class="err-msg" id="login-err"></div>
@@ -578,7 +689,7 @@
                 Түлхүүр код: <strong id="active-token-label">NIIGEM8-8A</strong>
             </div>
             <div id="qrcode-canvas"></div>
-            <div style="font-size:0.8rem; color:#6b7280;">Сурагчид утсаараа уншуулаад энэ түлхүүрээр нэвтэрнэ.</div>
+            <div style="font-size:0.8rem; color:#6b7280;">Сурагчид утсаараа уншуулах эсвэл нэрээ бичээд шууд хаалгаа нээж орно.</div>
         </div>
     </div>
 </div>
@@ -622,7 +733,7 @@
             <div class="progress-track">
                 <div class="progress-fill" id="lesson-progress-fill"></div>
             </div>
-            <span id="lesson-progress-label">0 / 5</span>
+            <span id="lesson-progress-label">0 / 6</span>
         </div>
         <div id="game-body"></div>
         <div class="complete-banner" id="lesson-complete-banner">
@@ -640,12 +751,7 @@
             </div>
         </div>
         <div id="admin-summary-area" style="display:none;"></div>
-        <div style="overflow-x:auto;">
-            <table>
-                <thead id="scoreboard-thead"></thead>
-                <tbody id="scoreboard-body"></tbody>
-            </table>
-        </div>
+        <div id="scoreboard-content"></div>
     </div>
 </div>
 
@@ -656,6 +762,7 @@ const CLASS_TOKENS = {
     "8В": "NIIGEM8-8C",
     "8Г": "NIIGEM8-8D"
 };
+const CLASSES_ORDER = ["8А", "8Б", "8В", "8Г"];
 const ADMIN_PASSCODE = "ADMIN8";
 const STORAGE_KEY = "niigem8_game_records_v1";
 
@@ -1157,6 +1264,27 @@ function advanceProgress() {
     }
 }
 
+function playDoorOpenAnimation(titleText, subText, onDone) {
+    const overlay = document.getElementById("door-overlay");
+    const doorIcon = document.getElementById("door-icon");
+    document.getElementById("door-title").textContent = titleText;
+    document.getElementById("door-sub").textContent = subText;
+    doorIcon.textContent = "🚪";
+    doorIcon.classList.remove("open");
+    overlay.style.display = "flex";
+
+    setTimeout(() => {
+        doorIcon.textContent = "✨🚪✨";
+        doorIcon.classList.add("open");
+    }, 120);
+
+    setTimeout(() => {
+        overlay.style.display = "none";
+        doorIcon.classList.remove("open");
+        if (typeof onDone === "function") onDone();
+    }, 720);
+}
+
 function switchLoginTab(mode) {
     document.getElementById("tab-student").classList.toggle("active", mode === "student");
     document.getElementById("tab-admin").classList.toggle("active", mode === "admin");
@@ -1172,14 +1300,13 @@ function showLoginErr(msg) {
 }
 function loginWithToken() {
     const className = document.getElementById("class-select").value;
-    const name = document.getElementById("student-name").value.trim();
-    const token = document.getElementById("qr-token-input").value.trim().toUpperCase();
-    if (!name) return showLoginErr("Сурагчийн нэрээ оруулна уу.");
-    if (token !== CLASS_TOKENS[className]) {
-        return showLoginErr(`${className} ангийн нэвтрэх түлхүүр буруу байна (${CLASS_TOKENS[className]}).`);
-    }
+    const name = document.getElementById("student-name").value.trim() || "Судлаач";
     currentUser = { role: "student", name, className };
-    enterMainApp();
+    playDoorOpenAnimation(
+        `🚪 ${className} ангийн хаалга нээгдлээ!`,
+        `Тавтай морил, ${name}! Даалгавруудаа тоглоомын аргаар гүйцэтгээрэй.`,
+        () => enterMainApp()
+    );
 }
 function loginAsAdmin() {
     const pass = document.getElementById("admin-pass-input").value.trim();
@@ -1200,7 +1327,7 @@ function enterMainApp() {
     document.getElementById("app-main").style.display = "block";
     document.getElementById("clear-log-btn").style.display = currentUser.role === "admin" ? "inline-block" : "none";
     document.getElementById("welcome-heading").textContent = currentUser.role === "admin"
-        ? "Админ хяналтын самбар — Сурагчдын гүйцэтгэлийн оноо"
+        ? "Админ хяналтын самбар — Анги ангийн сурагчдын оноо"
         : `Сайн байна уу, ${currentUser.name} (${currentUser.className})!`;
     updateHeader();
     renderLiveBoard();
@@ -1245,7 +1372,7 @@ function toggleScanner() {
             },
             () => {}
         ).catch(() => {
-            showLoginErr("Камер ажиллуулах боломжгүй байна. Түлхүүр кодоо гараар бичнэ үү.");
+            showLoginErr("Камер ажиллуулах боломжгүй байна. „Хаалга нээж даалгаварт орох“ товчоор шууд нэвтэрнэ үү.");
             reader.style.display = "none";
         });
         scannerOpen = true;
@@ -1272,7 +1399,7 @@ function renderLessons() {
                 <h3>${l.title}</h3>
                 <p>${l.desc}</p>
             </div>
-            <button class="btn btn-primary" onclick="startLesson('${l.id}')">▶ Тоглоом эхлүүлэх</button>
+            <button class="btn btn-primary" onclick="openLessonDoor('${l.id}')">🚪 Хаалга нээж тоглох</button>
         </div>
     `).join("");
 }
@@ -1296,6 +1423,16 @@ function goHome() {
     document.getElementById("game-area").style.display = "none";
     document.getElementById("scoreboard-area").style.display = "none";
     renderLiveBoard();
+}
+
+function openLessonDoor(id) {
+    const lesson = lessons.find(l => l.id === id);
+    if (!lesson) return;
+    playDoorOpenAnimation(
+        `${lesson.icon} „${lesson.title}“ хаалга нээгдлээ!`,
+        "Онол, үг нөхөх, тохиолдол шинжлэх ба хос холбох тоглоомоо эхлүүлээрэй.",
+        () => startLesson(id)
+    );
 }
 
 function startLesson(id) {
@@ -1344,8 +1481,9 @@ function startLesson(id) {
         <hr style="margin:24px 0; border:none; border-top:1px solid #e5e7eb;">
         <span class="stage-badge">🧩 Хос холбох тоглоом (+20 XP)</span>
         <h3 style="margin:4px 0 6px 0;">Ойлголт ба тодорхойлолтыг зөв холбоорой</h3>
-        <p style="color:#6b7280; font-size:0.9rem; margin-top:0;">Зүүн талын ойлголтыг дарж, баруун талын зөв тодорхойлолттой холбоно уу.</p>
+        <p style="color:#6b7280; font-size:0.9rem; margin-top:0;">Эхлээд зүүн талын ойлголтыг дарж сонгоод, дараа нь баруун талын зөв тодорхойлолтыг дарна уу.</p>
         <div class="match-wrap" id="match-container"></div>
+        <div class="feedback" id="match-fb"></div>
     `;
     renderTrueFalse(lesson);
     renderFillBlank(lesson);
@@ -1548,46 +1686,82 @@ function checkClassify(lessonId, cIdx) {
 
 function renderMatch(lesson) {
     const wrap = document.getElementById("match-container");
-    const left = [...lesson.match];
-    const right = [...lesson.match].sort(() => Math.random() - 0.5);
-    let selectedLeft = null;
+    const fb = document.getElementById("match-fb");
+    fb.style.display = "none";
+
+    const leftItems = lesson.match.map((m, idx) => ({ pairId: idx, text: m.t }));
+    const rightItems = lesson.match
+        .map((m, idx) => ({ pairId: idx, text: m.d }))
+        .sort(() => Math.random() - 0.5);
+
+    let selectedLeftEl = null;
     let matchedCount = 0;
+    let awardGiven = false;
 
     wrap.innerHTML = `
-        <div>${left.map((m, i) => `<div class="m-item" id="ml-${i}" data-key="${m.t}">${m.t}</div>`).join("")}</div>
-        <div>${right.map((m, i) => `<div class="m-item" id="mr-${i}" data-key="${m.t}">${m.d}</div>`).join("")}</div>
+        <div>
+            <div class="m-col-title">📌 Ойлголтууд</div>
+            ${leftItems.map((m, i) => `<button type="button" class="m-item" style="width:100%; text-align:left;" id="ml-${i}" data-pair="${m.pairId}">${m.t}</button>`).join("")}
+        </div>
+        <div>
+            <div class="m-col-title">📝 Тодорхойлолтууд</div>
+            ${rightItems.map((m, i) => `<button type="button" class="m-item" style="width:100%; text-align:left;" id="mr-${i}" data-pair="${m.pairId}">${m.text}</button>`).join("")}
+        </div>
     `;
 
-    left.forEach((_, i) => {
+    leftItems.forEach((_, i) => {
         const el = document.getElementById(`ml-${i}`);
         el.onclick = () => {
             if (el.classList.contains("matched")) return;
             document.querySelectorAll("#match-container .m-item").forEach(x => x.classList.remove("selected"));
             el.classList.add("selected");
-            selectedLeft = el;
+            selectedLeftEl = el;
         };
     });
 
-    right.forEach((_, i) => {
+    rightItems.forEach((_, i) => {
         const el = document.getElementById(`mr-${i}`);
         el.onclick = () => {
-            if (el.classList.contains("matched") || !selectedLeft) return;
-            if (selectedLeft.dataset.key === el.dataset.key) {
-                selectedLeft.classList.remove("selected");
-                selectedLeft.classList.add("matched");
+            if (el.classList.contains("matched")) return;
+            if (!selectedLeftEl) {
+                fb.style.display = "block";
+                fb.style.background = "#fefce8";
+                fb.style.color = "#854d0e";
+                fb.textContent = "Эхлээд зүүн баганаас нэг ойлголт сонгоно уу.";
+                return;
+            }
+            if (selectedLeftEl.dataset.pair === el.dataset.pair) {
+                selectedLeftEl.classList.remove("selected");
+                selectedLeftEl.classList.add("matched");
+                selectedLeftEl.disabled = true;
                 el.classList.add("matched");
-                selectedLeft = null;
+                el.disabled = true;
+                selectedLeftEl = null;
                 matchedCount += 1;
-                if (matchedCount === left.length) {
+
+                fb.style.display = "block";
+                fb.style.background = "#ecfdf5";
+                fb.style.color = "#065f46";
+                fb.textContent = `✅ Зөв холболоо! (${matchedCount} / ${leftItems.length})`;
+
+                if (matchedCount === leftItems.length && !awardGiven) {
+                    awardGiven = true;
+                    fb.innerHTML = `🏆 Бүх хосыг амжилттай холболоо! (+20 XP)`;
                     addXPAndLog(20, true, lesson.title, "Хос холбох тоглоом");
                     advanceProgress();
                     showToast("🏆 Хос холбох тоглоом дууслаа! +20 XP");
                 }
             } else {
                 el.classList.add("wrong");
-                setTimeout(() => el.classList.remove("wrong"), 500);
-                selectedLeft.classList.remove("selected");
-                selectedLeft = null;
+                fb.style.display = "block";
+                fb.style.background = "#fef2f2";
+                fb.style.color = "#991b1b";
+                fb.textContent = "❌ Энэ тодорхойлолт таарахгүй байна. Дахин оролдоорой!";
+                setTimeout(() => {
+                    el.classList.remove("wrong");
+                    if (selectedLeftEl) selectedLeftEl.classList.remove("selected");
+                    selectedLeftEl = null;
+                }, 450);
             }
         };
     });
@@ -1601,6 +1775,7 @@ function openScoreboard() {
     const records = getRecords().sort((a, b) => b.xp - a.xp);
     const isAdmin = currentUser && currentUser.role === "admin";
     const summaryBox = document.getElementById("admin-summary-area");
+    const contentBox = document.getElementById("scoreboard-content");
 
     if (isAdmin) {
         const totalStudents = records.length;
@@ -1614,59 +1789,87 @@ function openScoreboard() {
                 <div class="admin-stat-box"><span>Хамгийн өндөр оноо</span><strong>${topScore} XP</strong></div>
             </div>
         `;
-    } else {
-        summaryBox.style.display = "none";
+
+        const extraClasses = [...new Set(records.map(r => r.className).filter(c => !CLASSES_ORDER.includes(c)))];
+        const allClasses = [...CLASSES_ORDER, ...extraClasses];
+
+        contentBox.innerHTML = allClasses.map(cls => {
+            const clsRecs = records.filter(r => r.className === cls).sort((a, b) => b.xp - a.xp);
+            const clsSumXp = clsRecs.reduce((acc, item) => acc + item.xp, 0);
+            const clsAvgXp = clsRecs.length ? Math.round(clsSumXp / clsRecs.length) : 0;
+
+            const rowsHtml = clsRecs.length ? clsRecs.map((r, idx) => {
+                const pct = r.answered ? Math.round((r.correctCount / r.answered) * 100) : 0;
+                return `
+                    <tr>
+                        <td>${idx + 1}</td>
+                        <td><strong>${r.name}</strong></td>
+                        <td><span class="score-pill">${r.xp} XP</span> <span style="font-size:0.8rem; color:#059669;">(${pct}%)</span></td>
+                        <td>${r.correctCount} / ${r.answered}</td>
+                        <td>
+                            <ul class="detail-log">
+                                ${r.logs.slice(0, 4).map(lg => `<li>${lg}</li>`).join("") || "<li>—</li>"}
+                            </ul>
+                        </td>
+                    </tr>
+                `;
+            }).join("") : `<tr><td colspan="5" style="text-align:center; color:#6b7280;">Энэ ангид одоогоор бүртгэл алга байна.</td></tr>`;
+
+            return `
+                <div class="class-group-card">
+                    <div class="class-group-header">
+                        <div class="class-group-title">🏫 ${cls} анги</div>
+                        <div class="class-group-meta">${clsRecs.length} сурагч • Нийт: ${clsSumXp} XP • Дундаж: ${clsAvgXp} XP</div>
+                    </div>
+                    <div style="overflow-x:auto;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Сурагч</th>
+                                    <th>Гүйцэтгэлийн оноо</th>
+                                    <th>Зөв хариулт</th>
+                                    <th>Гүйцэтгэсэн даалгаврууд</th>
+                                </tr>
+                            </thead>
+                            <tbody>${rowsHtml}</tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+        }).join("");
+        return;
     }
 
-    document.getElementById("scoreboard-thead").innerHTML = isAdmin ? `
+    summaryBox.style.display = "none";
+    const studentRows = records.length ? records.map((r, i) => `
         <tr>
-            <th>#</th>
-            <th>Сурагч</th>
-            <th>Анги</th>
-            <th>Гүйцэтгэлийн оноо</th>
-            <th>Зөв хариулт</th>
-            <th>Гүйцэтгэсэн даалгаврууд</th>
+            <td>${i + 1}</td>
+            <td><strong>${r.name}</strong></td>
+            <td>${r.className}</td>
+            <td><strong>${r.xp} XP</strong></td>
+            <td>${r.correctCount} / ${r.answered}</td>
+            <td>${r.logs[0] || "—"}</td>
         </tr>
-    ` : `
-        <tr>
-            <th>#</th>
-            <th>Сурагч</th>
-            <th>Анги</th>
-            <th>XP</th>
-            <th>Зөв хариулт</th>
-            <th>Сүүлийн тэмдэглэл</th>
-        </tr>
-    `;
+    `).join("") : `<tr><td colspan="6" style="text-align:center; color:#6b7280;">Бүртгэл байхгүй байна.</td></tr>`;
 
-    document.getElementById("scoreboard-body").innerHTML = records.length ? records.map((r, i) => {
-        const pct = r.answered ? Math.round((r.correctCount / r.answered) * 100) : 0;
-        if (isAdmin) {
-            return `
-                <tr>
-                    <td>${i + 1}</td>
-                    <td><strong>${r.name}</strong></td>
-                    <td>${r.className}</td>
-                    <td><span class="score-pill">${r.xp} XP</span> <span style="font-size:0.8rem; color:#059669;">(${pct}%)</span></td>
-                    <td>${r.correctCount} / ${r.answered}</td>
-                    <td>
-                        <ul class="detail-log">
-                            ${r.logs.slice(0, 4).map(lg => `<li>${lg}</li>`).join("") || "<li>—</li>"}
-                        </ul>
-                    </td>
-                </tr>
-            `;
-        }
-        return `
-            <tr>
-                <td>${i + 1}</td>
-                <td><strong>${r.name}</strong></td>
-                <td>${r.className}</td>
-                <td><strong>${r.xp} XP</strong></td>
-                <td>${r.correctCount} / ${r.answered}</td>
-                <td>${r.logs[0] || "—"}</td>
-            </tr>
-        `;
-    }).join("") : `<tr><td colspan="6" style="text-align:center; color:#6b7280;">Бүртгэл байхгүй байна.</td></tr>`;
+    contentBox.innerHTML = `
+        <div style="overflow-x:auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Сурагч</th>
+                        <th>Анги</th>
+                        <th>XP</th>
+                        <th>Зөв хариулт</th>
+                        <th>Сүүлийн тэмдэглэл</th>
+                    </tr>
+                </thead>
+                <tbody>${studentRows}</tbody>
+            </table>
+        </div>
+    `;
 }
 
 function downloadCSV() {
