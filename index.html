@@ -706,6 +706,13 @@
                 <label for="class-select">Бүлэг сонгох</label>
                 <select id="class-select" onchange="refreshTeacherQRIfOpen()">
                     <option value="8-1" data-token="NIIGEM8-8-1">8-1 бүлэг</option>
+                    <option value="8-2" data-token="NIIGEM8-8-2">8-2 бүлэг</option>
+                    <option value="8-3" data-token="NIIGEM8-8-3">8-3 бүлэг</option>
+                    <option value="8-4" data-token="NIIGEM8-8-4">8-4 бүлэг</option>
+                    <option value="8-5" data-token="NIIGEM8-8-5">8-5 бүлэг</option>
+                    <option value="8-6" data-token="NIIGEM8-8-6">8-6 бүлэг</option>
+                    <option value="8-7" data-token="NIIGEM8-8-7">8-7 бүлэг</option>
+                    <option value="8-8" data-token="NIIGEM8-8-8">8-8 бүлэг</option>
                     <option value="8-9" data-token="NIIGEM8-8-9">8-9 бүлэг</option>
                 </select>
             </div>
@@ -809,9 +816,16 @@
 <script>
 const CLASS_TOKENS = {
     "8-1": "NIIGEM8-8-1",
+    "8-2": "NIIGEM8-8-2",
+    "8-3": "NIIGEM8-8-3",
+    "8-4": "NIIGEM8-8-4",
+    "8-5": "NIIGEM8-8-5",
+    "8-6": "NIIGEM8-8-6",
+    "8-7": "NIIGEM8-8-7",
+    "8-8": "NIIGEM8-8-8",
     "8-9": "NIIGEM8-8-9"
 };
-const CLASSES_ORDER = ["8-1", "8-9"];
+const CLASSES_ORDER = ["8-1", "8-2", "8-3", "8-4", "8-5", "8-6", "8-7", "8-8", "8-9"];
 const ADMIN_PASSCODE = "ADMIN8";
 const STORAGE_KEY = "niigem8_game_records_v1";
 
@@ -985,4 +999,1196 @@ const lessons = [
         ],
         studentQuest: {
             title: "✍️ Сурагчийн дасгал: Цахим орчны соёлын хожимдол",
-            prompt: "
+            prompt: "Цахим сүлжээ эсвэл ухаалаг утасны хэрэглээтэй холбоотой соёлын хожимдлын 1 жишээ бичиж, зөв дадлыг хэрхэн хэвшүүлэхийг тайлбарлана уу.",
+            placeholder: "Жишээ нь: Шинэ тоглоом, апп хурдан тархаж байгаа ч шөнө оройтож үзэхгүй байх дүрэм хоцордог. Тогтмол цагт унтраах зуршил хэвшүүлнэ.",
+            exp: "Зөв тунгаалаа! Технологийн хурдтай зэрэгцэн ёс зүй, цагийн менежментийн дадал чухал."
+        }
+    },
+    {
+        id: "l4", unit: "II", icon: "🤝", tag: "II бүлэг • Олон ургалч үзэл",
+        title: "Соёлын олон талт байдал, хүлээцтэй байдал ба ялгаварлал",
+        desc: "Ойлголт холбох даалгавар, хүндэтгэлийн сорил ба ялгаварлалаас сэргийлэх дасгалаар хамтдаа суралцъя.",
+        theory: {
+            heading: "📖 Унших хэсэг: Онол ба ангилал",
+            body: "Нийгэмд өөр өөр соёл, зан заншил, үзэл бодол зэрэгцэн оршдог. Эдгээрийг хүндэтгэн ойлгох нь <strong>хүлээцтэй байдал</strong> бөгөөд үндэслэлгүйгээр дорд үзэх нь <strong>ялгаварлал</strong> юм.",
+            categories: [
+                { title: "🕊️ Хүлээцтэй байдал", text: "Өөрөөс ялгаатай үзэл бодол, соёл, онцлогийг хүндэтгэн харьцах хандлага." },
+                { title: "🚫 Ялгаварлал", text: "Хүнийг гарал үүсэл, хүйс, үзэл бодол зэргээр тэгш бусаар ялгаварлан гадуурхах үзэгдэл." }
+            ],
+            clue: "💡 Нууц түлхүүр: Хүндэтгэж сонсох = Хүлээцтэй байдал; тэгш бусаар тусгаарлах = Ялгаварлал."
+        },
+        trueFalse: {
+            stmt: "Хүлээцтэй байдал нь бусдын ялгаатай байдлыг хүндэтгэж, эв зүйгээр хамтран амьдрахад тусална.",
+            ans: true,
+            exp: "Үнэн! Хүлээцтэй байдал нь олон ургалч нийгмийн эв нэгдлийн суурь болдог."
+        },
+        fillBlank: {
+            before: "🤝 Ялгаатай санал бодлыг хүндэтгэн сонсох нь ",
+            after: " болох ба сурагчийг шинэ нүүж ирсэн гээд багаар ажиллахаас хасах нь ",
+            end: " юм. (+15 XP)",
+            words: ["хүлээцтэй байдал", "ялгаварлал", "хэрэглээний зардал", "зах зээлийн үнэ"],
+            ans: ["хүлээцтэй байдал", "ялгаварлал"],
+            exp: "Зөв нөхлөө! Ялгаатай байдлыг хүндэтгэх = хүлээцтэй байдал, тэгш бусаар хасах = ялгаварлал."
+        },
+        caseStudy: {
+            story: "🤝 Тохиолдол: Ангид шинээр шилжин ирсэн сурагчийн ярианы өнгө өөр байгаагаас зарим хүүхэд түүнийг тоглоомдоо оруулахгүй байв. Ангийн дарга бусдад уриалга гаргаж, бүгд хамтдаа төсөл хийж эхэлжээ.",
+            question: "Эхэнд ямар сөрөг үзэгдэл гарч, дараа нь ямар эерэг хандлага төлөвшсөн бэ?",
+            opts: [
+                "Эхэнд ялгаварлал гарч, дараа нь хүлээцтэй байдал төлөвшсөн",
+                "Эхэнд хүлээцтэй байдал байж, дараа нь соёлын хожимдол үүссэн",
+                "Ямар ч ялгаварлал, хүлээцтэй байдал гараагүй",
+                "Зөвхөн эдийн засгийн маргаан байсан"
+            ],
+            ans: 0,
+            exp: "Зөв! Хасах нь ялгаварлал, харин хамруулан хүндэтгэсэн нь хүлээцтэй байдал юм."
+        },
+        classify: {
+            q: "🔎 Ангилах сорил: „Өөр нутгийн зан заншлыг шоолж, харилцаанаас зайлсхийв“ — аль ангилалд орох вэ?",
+            opts: ["Ялгаварлал", "Хүлээцтэй байдал"],
+            ans: 0,
+            exp: "Зөв! Соёл, зан заншлын ялгаагаар гадуурхаж буй тул ялгаварлалд хамаарна."
+        },
+        match: [
+            { t: "Олон талт байдал", d: "Ялгаатай соёл, үзэл бодол зэрэгцэн орших шинж" },
+            { t: "Хүлээцтэй байдал", d: "Бусдын ялгаатай байдлыг хүндэтгэн ойлгох хандлага" },
+            { t: "Ялгаварлал", d: "Хүнийг үндэслэлгүйгээр ялгаварлан гадуурхах үйлдэл" },
+            { t: "Тэгш хамруулалт", d: "Ялгаатай байдлыг үл харгалзан бүх хүнийг оролцуулах зарчим" },
+            { t: "Үзэл бодлын ялгаа", d: "Хүмүүсийн асуудалд хандах өөр өөр байр суурь" }
+        ],
+        studentQuest: {
+            title: "✍️ Сурагчийн дасгал: Хүлээцтэй ангийн уриа",
+            prompt: "Ялгаварлан гадуурхалтаас сэргийлж, хүлээцтэй уур амьсгал бүрдүүлэх 1 уриа эсвэл зөвлөмж бичнэ үү.",
+            placeholder: "Жишээ нь: Ялгаа бүр сонирхолтой түүхтэй — сонсож сурцгаая, хамтдаа бүтээцгээе!",
+            exp: "Гайхалтай! Хүндлэл, хүлээцтэй байдал нь хамт олныг улам нягтруулдаг."
+        }
+    },
+    {
+        id: "l5", unit: "III", icon: "📈", tag: "III бүлэг • Зах зээл ба үнэ",
+        title: "Эрэлт, нийлүүлэлт ба зах зээлийн тэнцвэр",
+        desc: "Ойлголт холбох даалгавар, зах зээлийн үнийн сорил ба өрхийн худалдан авалтын дасгалаар эдийн засгийг судалцгаая.",
+        theory: {
+            heading: "📖 Унших хэсэг: Онол ба ангилал",
+            body: "<strong>Эрэлт</strong> нь тодорхой үнээр худалдан авах хүсэл, чадвар; <strong>нийлүүлэлт</strong> нь зах зээлд гаргах бараа, үйлчилгээний хэмжээ юм. Эрэлт ба нийлүүлэлт тэнцэх цэгт <strong>тэнцвэрт үнэ</strong> тогтоно.",
+            categories: [
+                { title: "🛒 Эрэлт", text: "Худалдан авагчдын худалдан авах сонирхол ба төлбөрийн чадвартай холбоотой хэмжээ." },
+                { title: "🏭 Нийлүүлэлт", text: "Үйлдвэрлэгч, худалдагчдын зах зээлд нийлүүлэхэд бэлэн бүтээгдэхүүний хэмжээ." }
+            ],
+            clue: "💡 Нууц түлхүүр: Худалдан авагч хүсвэл = Эрэлт; үйлдвэрлэгч гаргавал = Нийлүүлэлт."
+        },
+        trueFalse: {
+            stmt: "Бусад хүчин зүйл тогтмол үед барааны үнэ өсөхөд уг барааны эрэлт ерөнхийдөө буурдаг.",
+            ans: true,
+            exp: "Үнэн! Эрэлтийн хуулиар үнэ өсөхөд худалдан авах хэмжээ буурах хандлагатай."
+        },
+        fillBlank: {
+            before: "📈 Худалдан авагчдын авах хүсэл, чадвар нь ",
+            after: ", харин үйлдвэрлэгчдийн гаргах хэмжээ нь ",
+            end: " болно. (+15 XP)",
+            words: ["эрэлт", "нийлүүлэлт", "төрийн эрх мэдэл", "үндсэн хууль"],
+            ans: ["эрэлт", "нийлүүлэлт"],
+            exp: "Зөв нөхлөө! Худалдан авагчийн тал = эрэлт, нийлүүлэгчийн тал = нийлүүлэлт."
+        },
+        caseStudy: {
+            story: "📈 Тохиолдол: Зуны халуун өдрүүдэд хүйтэн ундааны эрэлт огцом нэмэгджээ. Дэлгүүрүүд нөөцөө нэмэгдүүлж, худалдан авагч болон худалдагчийн санал нийлэх үнийн түвшинд борлуулалт тогтворжсон байна.",
+            question: "Энэ жишээнээс харахад юу нэмэгдэж, зах зээлд ямар үнэ тогтсон бэ?",
+            opts: [
+                "Хүйтэн ундааны эрэлт өсөж, тэнцвэрт үнийн орчинд борлуулалт тогтворжсон",
+                "Зөвхөн төрийн татвар нэмэгдсэн",
+                "Нийлүүлэлт бүрэн зогссон",
+                "Эдийн засгийн харилцаа байхгүй болсон"
+            ],
+            ans: 0,
+            exp: "Зөв шинжиллээ! Халуун өдөр эрэлт өсөж, худалдан авалт ба нийлүүлэлт уялдан тогтворжсон байна."
+        },
+        classify: {
+            q: "🔎 Ангилах сорил: „Дэлгүүр шинэ улирлын 500 ширхэг цүнх захиалж лангуунд өрөв“ — аль ойлголт вэ?",
+            opts: ["Нийлүүлэлт", "Эрэлт"],
+            ans: 0,
+            exp: "Зөв! Барааг зах зээлд гаргаж буй тал тул нийлүүлэлтэд хамаарна."
+        },
+        match: [
+            { t: "Эрэлт", d: "Тодорхой үнээр худалдан авах хүсэл ба чадвар" },
+            { t: "Нийлүүлэлт", d: "Зах зээлд гаргах бараа, үйлчилгээний хэмжээ" },
+            { t: "Тэнцвэрт үнэ", d: "Эрэлт, нийлүүлэлт тэнцвэржих үеийн зах зээлийн үнэ" },
+            { t: "Худалдан авагч", d: "Эрэлтийг бүрдүүлэгч тал" },
+            { t: "Үйлдвэрлэгч / Худалдагч", d: "Нийлүүлэлтийг бүрдүүлэгч тал" }
+        ],
+        studentQuest: {
+            title: "✍️ Сурагчийн дасгал: Зах зээлийн жишээ",
+            prompt: "Өдөр тутмын амьдрал дээр эрэлт эсвэл нийлүүлэлт өөрчлөгдсөн 1 жишээ бичиж, үнэ ба борлуулалтад хэрхэн нөлөөлснийг тайлбарлана уу.",
+            placeholder: "Жишээ нь: Хичээлийн шинэ жил эхлэхэд дэвтэр, үзэгний эрэлт өсөж, дэлгүүрүүд нийлүүлэлтээ нэмэгдүүлдэг.",
+            exp: "Сайн байна! Улирал, хэрэгцээнээс шалтгаалан эрэлт ба нийлүүлэлт өөрчлөгддөг."
+        }
+    },
+    {
+        id: "l6", unit: "III", icon: "🏦", tag: "III бүлэг • Төсөв ба татвар",
+        title: "Хувийн ба улсын төсөв, татвар ба нийтийн баялаг",
+        desc: "Ойлголт холбох даалгавар, төсвийн төлөвлөлтийн сорил ба нийтийн баялгийн дасгалаар санхүүгийн мэдлэгээ хөгжүүлье.",
+        theory: {
+            heading: "📖 Унших хэсэг: Онол ба ангилал",
+            body: "<strong>Төсөв</strong> нь тодорхой хугацааны орлого, зарлагын төлөвлөгөө юм. Иргэн, аж ахуйн нэгжээс хуулийн дагуу төвлөрүүлэх мөнгөн хураамжийг <strong>татвар</strong> гэх ба үүгээр <strong>нийтийн баялаг</strong> бүтээнэ.",
+            categories: [
+                { title: "💰 Төсөв", text: "Орлогоо зарлагадаа зөв хуваарилах санхүүгийн төлөвлөгөө (хувийн ба улсын)." },
+                { title: "🏛️ Татвар ба нийтийн баялаг", text: "Татвараас бүрдсэн хөрөнгөөр сургууль, зам, гэрэлтүүлэг зэрэг нийтийн үйлчилгээ бий болно." }
+            ],
+            clue: "💡 Нууц түлхүүр: Орлого-зарлагын төлөвлөгөө = Төсөв; нийтийн үйлчилгээний санхүүжилт = Татвар."
+        },
+        trueFalse: {
+            stmt: "Улсын төсвийн орлогын чухал эх үүсвэрийн нэг нь татвар бөгөөд нийтийн үйлчилгээнд зарцуулагддаг.",
+            ans: true,
+            exp: "Үнэн! Татварын орлогоор боловсрол, эрүүл мэнд, дэд бүтэц зэрэг нийтийн баялгийг дэмждэг."
+        },
+        fillBlank: {
+            before: "🏦 Орлого, зарлагыг урьдчилан төлөвлөх төлөвлөгөө нь ",
+            after: " болох ба нийтийн зам, сургуулийг санхүүжүүлэхэд ",
+            end: " чухал үүрэгтэй. (+15 XP)",
+            words: ["төсөв", "татвар", "соёлын хожимдол", "иргэний үүрэг"],
+            ans: ["төсөв", "татвар"],
+            exp: "Зөв нөхлөө! Орлого-зарлагын төлөвлөгөө = төсөв, нийтийн үйлчилгээний эх үүсвэр = татвар."
+        },
+        caseStudy: {
+            story: "🏦 Тохиолдол: Сурагч сарын халаасны мөнгөнөөсөө 20%-ийг хадгалж, үлдсэнийг ном, унаанд хуваарилжээ. Үүнтэй адилаар төр татварын орлогоороо орон нутгийн сургуулийн засвар, гудамжны гэрэлтүүлгийг санхүүжүүлсэн байна.",
+            question: "Энэ жишээ төсөв ба татварын аль үүргийг харуулж байна вэ?",
+            opts: [
+                "Төсвөөр зарлагыг зохицуулж, татвараар нийтийн баялаг, үйлчилчилчилгээг дэмждэг",
+                "Татвар нь зөвхөн нэг хүний халаасны мөнгө юм",
+                "Төсөв нь зарлага тооцдоггүй",
+                "Нийтийн баялагт сургууль, зам хамаарахгүй"
+            ],
+            ans: 0,
+            exp: "Зөв! Төсөв нь зарлагыг төлөвлөх хэрэгсэл, татвар нь нийтийн үйлчилгээний эх үүсвэр юм."
+        },
+        classify: {
+            q: "🔎 Ангилах сорил: „Орон нутгийн төсвөөр сургуулийн спорт заалыг тохижуулав“ — юу бий болов?",
+            opts: ["Нийтийн баялаг, үйлчилгээ", "Хувийн хэрэглээний бараа"],
+            ans: 0,
+            exp: "Зөв ангиллаа! Олон нийтийн хэрэгцээнд зориулагдсан тул нийтийн баялаг, үйлчилгээ юм."
+        },
+        match: [
+            { t: "Төсөв", d: "Тодорхой хугацааны орлого, зарлагын төлөвлөгөө" },
+            { t: "Татвар", d: "Хуулийн дагуу төрөөс хураах мөнгөн төлбөр" },
+            { t: "Нийтийн баялаг", d: "Нийт иргэдийн хүртэх нийтийн бараа, үйлчилгээ" },
+            { t: "Хувийн төсөв", d: "Хувь хүн эсвэл өрхийн орлого, зарлага, хадгаламжийн төлөвлөгөө" },
+            { t: "Сургууль ба гэрэлтүүлэг", d: "Нийтийн баялаг, үйлчилгээний бодит жишээ" }
+        ],
+        studentQuest: {
+            title: "✍️ Сурагчийн дасгал: Миний долоо хоногийн төсөв",
+            prompt: "Өөрийн долоо хоногийн мөнгө эсвэл цагийн төсвийг хэрхэн хуваарилах, мөн нийтийн баялгийг хайрлах 1 үйлдэл бичнэ үү.",
+            placeholder: "Жишээ нь: Мөнгөнийхөө 20%-ийг хадгалж, үлдсэнийг сурах хэрэглэгдэхүүнд зарцуулна. Нийтийн баялгийг хайрлахын тулд сургуулийн эд хогшилд нямбай хандана.",
+            exp: "Маш зөв! Төсөв төлөвлөх ба нийтийн баялгаа хамгаалах нь хариуцлагатай дадал юм."
+        }
+    },
+    {
+        id: "l7", unit: "IV", icon: "⚖️", tag: "IV бүлэг • Хүний эрх ба үүрэг",
+        title: "Хүний эрх, эрх чөлөө ба иргэний үүрэг",
+        desc: "Ойлголт холбох даалгавар, эрх-үүргийн тэнцвэрийн сорил ба иргэний хариуцлагын дасгалаар бататгая.",
+        theory: {
+            heading: "📖 Унших хэсэг: Онол ба ангилал",
+            body: "Хүн бүр төрөхөөсөө салшгүй <strong>эрх</strong>, <strong>эрх чөлөөтэй</strong>. Эрх нь үргэлж <strong>үүрэг</strong>, хариуцлагатай хамт оршино: миний эрх бусдын эрхээр хязгаарлагдана.",
+            categories: [
+                { title: "🕊️ Эрх ба эрх чөлөө", text: "Сурах, эрүүл аюулгүй орчинд амьдрах, санал бодлоо чөлөөтэй илэрхийлэх боломж." },
+                { title: "📌 Иргэний үүрэг", text: "Хууль дүрэм сахих, бусдын эрх, нэр төрийг хүндэтгэх, байгаль орчноо хамгаалах." }
+            ],
+            clue: "💡 Нууц түлхүүр: Боломж ба хамгаалалт = Эрх; хариуцлага ба хүндлэл = Үүрэг."
+        },
+        trueFalse: {
+            stmt: "Хүний эрх чөлөө нь бусдын эрхийг зөрчих, бусдад хохирол учруулах эрх биш юм.",
+            ans: true,
+            exp: "Үнэн! Миний эрх чөлөө бусдын эрхийг хүндэтгэх үүрэгтэй салшгүй холбоотой."
+        },
+        fillBlank: {
+            before: "⚖️ Сурагч бүр боловсрол эзэмших ",
+            after: " эдэлж, сургуулийн дүрэм, бусдын эрхийг хүндэтгэх ",
+            end: " хүлээнэ. (+15 XP)",
+            words: ["эрх", "үүрэг", "хүүгийн түвшин", "экспортын квот"],
+            ans: ["эрх", "үүрэг"],
+            exp: "Зөв нөхлөө! Боловсрол эзэмших нь эрх, дүрэм сахиж бусдыг хүндэтгэх нь үүрэг юм."
+        },
+        caseStudy: {
+            story: "⚖️ Тохиолдол: Сурагчид ханын сонин гаргахдаа өөрсдийн санал бодлыг чөлөөтэй бичсэн ч бусдын нэр төрийг гутаахгүй, баримттай байхад анхаарчээ.",
+            question: "Энэ үйлдэл эрх ба үүргийн хамаарлыг хэрхэн харуулж байна вэ?",
+            opts: [
+                "Үзэл бодлоо илэрхийлэх эрхийг бусдыг хүндэтгэх үүрэгтэй уялдуулсан",
+                "Зөвхөн үүрэг хүлээж, эрхээ огт эдлээгүй",
+                "Бусдын эрхийг хязгаарласан",
+                "Эрх зүйн ямар ч хамааралгүй"
+            ],
+            ans: 0,
+            exp: "Зөв! Чөлөөт илэрхийлэл нь бусдын нэр төрийг хүндэтгэх үүрэгтэй зөв хосолжээ."
+        },
+        classify: {
+            q: "🔎 Ангилах сорил: „Хүүхэд бүр эрүүл, аюулгүй орчинд сурч боловсрох“ — аль нь вэ?",
+            opts: ["Хүний эрх", "Татварын үүрэг"],
+            ans: 0,
+            exp: "Зөв ангиллаа! Суралцах, аюулгүй орчинд байх нь хүүхдийн үндсэн эрх юм."
+        },
+        match: [
+            { t: "Хүний эрх", d: "Хүн бүрд заяагдсан үндсэн боломж, хамгаалалт" },
+            { t: "Эрх чөлөө", d: "Хуулийн хүрээнд өөрөө сонгох, үйлдэх боломж" },
+            { t: "Иргэний үүрэг", d: "Хууль сахих, бусдын эрхийг хүндэтгэх хариуцлага" },
+            { t: "Сурах эрх", d: "Чанартай боловсрол эзэмших үндсэн эрх" },
+            { t: "Хариуцлагатай оролцоо", d: "Эрхээ эдлэхийн зэрэгцээ үүргээ биелүүлэх хандлага" }
+        ],
+        studentQuest: {
+            title: "✍️ Сурагчийн дасгал: Эрх ба үүргийн хослол",
+            prompt: "Өөрийн эдэлдэг 1 эрхийг нэрлэж, түүнтэй хамт дагалддаг 1 үүргийг бичнэ үү.",
+            placeholder: "Жишээ нь: Санал бодлоо чөлөөтэй илэрхийлэх эрхтэй ч бусдын үзэл бодлыг хүндэтгэж, эелдэг үг хэллэг хэрэглэх үүрэгтэй.",
+            exp: "Маш сайн! Эрх ба үүрэг нь ямагт хамтдаа оршдог."
+        }
+    },
+    {
+        id: "l8", unit: "IV", icon: "🏛️", tag: "V бүлэг • Төр ба засаглал",
+        title: "Төрийн эрх мэдэл, орон нутгийн удирдлага ба оролцоо",
+        desc: "Ойлголт холбох даалгавар, орон нутгийн хэлэлцүүлгийн сорил ба иргэний оролцооны дасгалаар өндөрлөе.",
+        theory: {
+            heading: "📖 Унших хэсэг: Онол ба ангилал",
+            body: "<strong>Төр</strong> нь хууль тогтоох, гүйцэтгэх, шүүх эрх мэдлийн хүрээнд нийгмийн дэг журмыг сахиулж, орон нутагт засаг захиргаагаар дамжин ажилладаг. Иргэдийн идэвхтэй <strong>оролцоо</strong> ардчиллыг бэхжүүлнэ.",
+            categories: [
+                { title: "🏛️ Төрийн эрх мэдэл ба удирдлага", text: "Хууль батлах, хэрэгжүүлэх, маргааныг хуулийн дагуу шийдвэрлэх тогтолцоо." },
+                { title: "🙋 Иргэний оролцоо", text: "Хэлэлцүүлэгт санал өгөх, орон нутгийн асуудлыг шийдвэрлэхэд хувь нэмэр оруулах." }
+            ],
+            clue: "💡 Нууц түлхүүр: Дүрэм журам, засаглал = Төрийн удирдлага; санал хэлж хамтрах = Иргэний оролцоо."
+        },
+        trueFalse: {
+            stmt: "Иргэдийн оролцоо нь орон нутгийн асуудлыг бодит хэрэгцээнд нийцүүлэн шийдвэрлэхэд чухал ач холбогдолтой.",
+            ans: true,
+            exp: "Үнэн! Иргэд санал бодлоо илэрхийлж оролцсоноор шийдвэр илүү хүртээмжтэй болдог."
+        },
+        fillBlank: {
+            before: "🏛️ Орон нутгийн захиргааны байгууллага үйл ажиллагаа явуулж, иргэд хэлэлцүүлэгт санал өгөх нь ",
+            after: " болох бөгөөд төрийн эрх мэдэл нь ",
+            end: " хүрээнд хэрэгжинэ. (+15 XP)",
+            words: ["иргэний оролцоо", "хуулийн", "хэрэглээний зээл", "соёлын хожимдол"],
+            ans: ["иргэний оролцоо", "хуулийн"],
+            exp: "Зөв нөхлөө! Иргэд санал өгч хамтрах нь иргэний оролцоо бөгөөд бүх үйл ажиллагаа хуулийн дагуу явагдана."
+        },
+        caseStudy: {
+            story: "🏛️ Тохиолдол: Багийн захиргаа явган хүний зам тавих төлөвлөгөөний өмнө оршин суугчдаас санал авч, сургуулийн ойролцоо гарц нэмэх саналыг тусган шийдвэрлэжээ.",
+            question: "Энэ тохиолдолд ямар эерэг үйл явц өрнөсөн бэ?",
+            opts: [
+                "Төрийн байгууллага ба иргэдийн оролцоо уялдаж, оновчтой шийдвэр гарсан",
+                "Иргэдийн саналыг огт сонсоогүй",
+                "Зах зээлийн үнийн хэлбэлзэл үүссэн",
+                "Зөвхөн хувийн компани шийдвэр гаргасан"
+            ],
+            ans: 0,
+            exp: "Зөв шинжиллээ! Орон нутгийн удирдлага иргэдийн оролцоог дэмжсэн сайн жишээ юм."
+        },
+        classify: {
+            q: "🔎 Ангилах сорил: „Сурагчид сургуулийн орчны аюулгүй байдлын хэлэлцүүлэгт санал дэвшүүлэв“ — юу вэ?",
+            opts: ["Иргэний оролцоо", "Шүүх эрх мэдэл"],
+            ans: 0,
+            exp: "Зөв ангиллаа! Нийтийн асуудалд санал бодлоо тусгаж буй тул иргэний оролцоо юм."
+        },
+        match: [
+            { t: "Төрийн эрх мэдэл", d: "Хууль тогтоох, гүйцэтгэх, шүүх эрх мэдлийн хуваарилалт" },
+            { t: "Орон нутгийн удирдлага", d: "Нутаг дэвсгэрийн засаг захиргаа, өөрөө удирдах ёс" },
+            { t: "Иргэний оролцоо", d: "Нийтийн хэрэгт иргэдийн санаачилга, оролцоо" },
+            { t: "Олон нийтийн хэлэлцүүлэг", d: "Иргэд санал бодлоо илэрхийлж шийдвэрт нөлөөлөх хэлбэр" },
+            { t: "Хууль ёсны зарчим", d: "Төрийн үйл ажиллагаа хуулийн хүрээнд явагдах үндэс" }
+        ],
+        studentQuest: {
+            title: "✍️ Сурагчийн дасгал: Орон нутгийн санал",
+            prompt: "Сургууль эсвэл хорооны орчинд сайжруулах 1 асуудал сонгож, орон нутгийн удирдлагад хүргүүлэх 1 санал бичнэ үү.",
+            placeholder: "Жишээ нь: Сургууль орчмын явган хүний гарцын гэрэлтүүлгийг сайжруулж, аюулгүй байдлын тэмдэг байрлуулах санал гаргана.",
+            exp: "Гайхалтай! Идэвхтэй санал санаачилга бол иргэний оролцооны чухал алхам юм."
+        }
+    }
+];
+
+const DEF_LETTERS = ["А", "Б", "В", "Г", "Д"];
+let currentUser = null;
+let currentUnit = "ALL";
+let currentLesson = null;
+let lessonCompletedStages = {};
+let pickedTermIndex = null;
+let solvedTermIndices = {};
+let solvedDefIndices = {};
+let qrScanner = null;
+let scannerActive = false;
+
+function getRankByXP(xp) {
+    if (xp >= 280) return "👑 Алтан судлаач";
+    if (xp >= 170) return "🏅 Мөнгөн судлаач";
+    if (xp >= 70) return "🧭 Эрэлч судлаач";
+    return "🌱 Эхлэгч судлаач";
+}
+
+function showToast(msg) {
+    const t = document.getElementById("pop-toast");
+    t.textContent = msg;
+    t.style.display = "block";
+    clearTimeout(window.__toastTimer);
+    window.__toastTimer = setTimeout(() => { t.style.display = "none"; }, 1900);
+}
+
+function playDoorOpening(title, sub, callback) {
+    const overlay = document.getElementById("door-overlay");
+    const icon = document.getElementById("door-icon");
+    document.getElementById("door-title").textContent = title;
+    document.getElementById("door-sub").textContent = sub;
+    icon.classList.remove("open");
+    overlay.style.display = "flex";
+    setTimeout(() => icon.classList.add("open"), 60);
+    setTimeout(() => {
+        overlay.style.display = "none";
+        icon.classList.remove("open");
+        if (typeof callback === "function") callback();
+    }, 680);
+}
+
+function switchLoginTab(mode) {
+    document.getElementById("tab-student").classList.toggle("active", mode === "student");
+    document.getElementById("tab-admin").classList.toggle("active", mode === "admin");
+    document.getElementById("student-login-form").style.display = mode === "student" ? "block" : "none";
+    document.getElementById("admin-login-form").style.display = mode === "admin" ? "block" : "none";
+    document.getElementById("login-err").style.display = "none";
+    if (mode === "admin") {
+        document.getElementById("qr-pass-box").style.display = "none";
+        stopScannerIfRunning();
+    }
+}
+
+function showLoginError(msg) {
+    const el = document.getElementById("login-err");
+    el.textContent = msg;
+    el.style.display = "block";
+}
+
+function getRecords() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }
+    catch (e) { return {}; }
+}
+
+function saveRecords(data) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+function ensureStudentRecord(name, className) {
+    const records = getRecords();
+    const key = `${className}__${name}`;
+    if (!records[key]) {
+        records[key] = {
+            name, className, xp: 0, streak: 0,
+            completedLessons: [], details: [],
+            updatedAt: new Date().toLocaleString("mn-MN")
+        };
+        saveRecords(records);
+    } else if (!records[key].className) {
+        records[key].className = className;
+        saveRecords(records);
+    }
+    return records[key];
+}
+
+function loginWithToken() {
+    const className = document.getElementById("class-select").value;
+    const nameInput = document.getElementById("student-name").value.trim();
+    const tokenInput = document.getElementById("qr-token-input").value.trim().toUpperCase();
+    const expectedToken = CLASS_TOKENS[className];
+    const name = nameInput || `${className} сурагч`;
+
+    if (tokenInput && tokenInput !== expectedToken) {
+        const matchedClass = Object.keys(CLASS_TOKENS).find(k => CLASS_TOKENS[k] === tokenInput);
+        if (matchedClass) {
+            showLoginError(`Энэ QR код ${matchedClass} бүлгийнх байна. Дээрээс ${matchedClass} бүлгээ сонгоно уу.`);
+        } else {
+            showLoginError("Буруу QR түлхүүр код байна.");
+        }
+        return;
+    }
+
+    document.getElementById("login-err").style.display = "none";
+    stopScannerIfRunning();
+
+    playDoorOpening(
+        `${className} бүлгийн хаалга нээгдлээ!`,
+        `Тавтай морил, ${name}! Даалгаврын ертөнцөд орж байна...`,
+        () => {
+            currentUser = { role: "student", name, className, token: expectedToken };
+            ensureStudentRecord(name, className);
+            enterMainApp();
+        }
+    );
+}
+
+function loginAsAdmin() {
+    const pass = document.getElementById("admin-pass-input").value.trim();
+    if (pass !== ADMIN_PASSCODE) {
+        showLoginError("Админ нууц код буруу байна.");
+        return;
+    }
+    document.getElementById("login-err").style.display = "none";
+    stopScannerIfRunning();
+    currentUser = { role: "admin", name: "Админ (Багш)", className: "Бүх бүлэг", token: "ADMIN" };
+    enterMainApp();
+}
+
+function enterMainApp() {
+    document.getElementById("login-screen").style.display = "none";
+    document.getElementById("app-main").style.display = "block";
+    document.getElementById("logout-btn").style.display = "inline-block";
+
+    if (currentUser.role === "admin") {
+        document.getElementById("user-text").textContent = `🛡️ ${currentUser.name}`;
+        document.getElementById("rank-text").textContent = "📋 Хяналтын эрх";
+        document.getElementById("xp-text").style.display = "none";
+        document.getElementById("streak-text").style.display = "none";
+        document.getElementById("welcome-heading").textContent = "Админ хяналт — Нийгэм судлал 8-р анги";
+        document.getElementById("welcome-sub").textContent = "Нэвтэрсэн сурагчдын даалгавар гүйцэтгэлийн оноог бүлэг бүлгээр нь хянаж, CSV файл татна уу.";
+        document.getElementById("live-peer-board").style.display = "none";
+    } else {
+        const rec = ensureStudentRecord(currentUser.name, currentUser.className);
+        document.getElementById("user-text").textContent = `👤 ${currentUser.name} (${currentUser.className})`;
+        document.getElementById("xp-text").style.display = "inline-block";
+        document.getElementById("streak-text").style.display = "inline-block";
+        document.getElementById("welcome-heading").textContent = `Сайн байна уу, ${currentUser.name} (${currentUser.className})!`;
+        document.getElementById("welcome-sub").textContent = "Ойлголт холбох даалгавар, тоглоомын сорил болон бие даан ажиллах дасгалаар XP цуглуулж цолоо ахиулаарай!";
+        document.getElementById("live-peer-board").style.display = "block";
+        updateStatsBar(rec.xp, rec.streak);
+    }
+
+    renderLessons();
+    renderLiveBoard();
+    goHome();
+}
+
+function logout() {
+    currentUser = null;
+    currentLesson = null;
+    document.getElementById("app-main").style.display = "none";
+    document.getElementById("login-screen").style.display = "block";
+    document.getElementById("logout-btn").style.display = "none";
+    document.getElementById("user-text").textContent = "👤 Зочин";
+    document.getElementById("rank-text").textContent = "🌱 Эхлэгч судлаач";
+    document.getElementById("xp-text").style.display = "inline-block";
+    document.getElementById("streak-text").style.display = "inline-block";
+    document.getElementById("xp-text").textContent = "⭐ 0 XP";
+    document.getElementById("streak-text").textContent = "🔥 0 Дараалал";
+    document.getElementById("admin-pass-input").value = "";
+}
+
+function toggleTeacherQR() {
+    const className = document.getElementById("class-select").value;
+    const box = document.getElementById("qr-pass-box");
+    const isVisible = box.style.display === "block";
+    if (isVisible) { box.style.display = "none"; return; }
+    box.style.display = "block";
+    renderQRForClass(className);
+}
+
+function refreshTeacherQRIfOpen() {
+    const box = document.getElementById("qr-pass-box");
+    if (box.style.display === "block") {
+        renderQRForClass(document.getElementById("class-select").value);
+    }
+}
+
+function renderQRForClass(className) {
+    const token = CLASS_TOKENS[className];
+    document.getElementById("qr-box-title").textContent = `${className} бүлгийн нэвтрэх QR код`;
+    document.getElementById("active-token-label").textContent = token;
+    const canvasDiv = document.getElementById("qrcode-canvas");
+    canvasDiv.innerHTML = "";
+    new QRCode(canvasDiv, { text: token, width: 160, height: 160 });
+}
+
+function toggleScanner() {
+    const readerDiv = document.getElementById("qr-reader");
+    if (scannerActive) { stopScannerIfRunning(); return; }
+    readerDiv.style.display = "block";
+    scannerActive = true;
+    qrScanner = new Html5Qrcode("qr-reader");
+    qrScanner.start(
+        { facingMode: "environment" },
+        { fps: 10, qrbox: 220 },
+        (decodedText) => {
+            const clean = decodedText.trim().toUpperCase();
+            document.getElementById("qr-token-input").value = clean;
+            const matchedClass = Object.keys(CLASS_TOKENS).find(k => CLASS_TOKENS[k] === clean);
+            if (matchedClass) document.getElementById("class-select").value = matchedClass;
+            stopScannerIfRunning();
+            loginWithToken();
+        },
+        () => {}
+    ).catch(() => {
+        showLoginError("Камер ажилласангүй. Нэрээ бичээд шууд хаалгаа нээж орж болно.");
+        scannerActive = false;
+        readerDiv.style.display = "none";
+    });
+}
+
+function stopScannerIfRunning() {
+    if (qrScanner && scannerActive) {
+        qrScanner.stop().then(() => {
+            qrScanner.clear();
+            scannerActive = false;
+            document.getElementById("qr-reader").style.display = "none";
+        }).catch(() => {});
+    }
+}
+
+function updateStatsBar(xp, streak) {
+    document.getElementById("xp-text").textContent = `⭐ ${xp} XP`;
+    document.getElementById("streak-text").textContent = `🔥 ${streak} Дараалал`;
+    document.getElementById("rank-text").textContent = getRankByXP(xp);
+}
+
+function recordProgress(points, isCorrect, stageName, detailText) {
+    if (!currentUser || currentUser.role !== "student") return;
+    const records = getRecords();
+    const key = `${currentUser.className}__${currentUser.name}`;
+    const rec = records[key] || {
+        name: currentUser.name, className: currentUser.className,
+        xp: 0, streak: 0, completedLessons: [], details: []
+    };
+    if (isCorrect) {
+        rec.xp += points;
+        rec.streak += 1;
+        showToast(`🎉 +${points} XP! (${stageName})`);
+    } else {
+        rec.streak = 0;
+    }
+    if (currentLesson && !rec.completedLessons.includes(currentLesson.title)) {
+        rec.completedLessons.push(currentLesson.title);
+    }
+    rec.details.unshift({
+        time: new Date().toLocaleTimeString("mn-MN", { hour: "2-digit", minute: "2-digit" }),
+        lesson: currentLesson ? currentLesson.title : "Ерөнхий",
+        stage: stageName,
+        text: detailText,
+        points: isCorrect ? points : 0
+    });
+    rec.details = rec.details.slice(0, 40);
+    rec.updatedAt = new Date().toLocaleString("mn-MN");
+    records[key] = rec;
+    saveRecords(records);
+    updateStatsBar(rec.xp, rec.streak);
+    renderLiveBoard();
+}
+
+function renderLiveBoard() {
+    if (!currentUser || currentUser.role !== "student") return;
+    const records = getRecords();
+    const key = `${currentUser.className}__${currentUser.name}`;
+    const rec = records[key] || { xp: 0, streak: 0, completedLessons: [] };
+    document.getElementById("live-board-title").textContent = `🌟 ${currentUser.name} (${currentUser.className}) — Миний даалгаврын оноо`;
+    document.getElementById("live-count-label").textContent = `${rec.xp} XP • ${getRankByXP(rec.xp)}`;
+    const pills = document.getElementById("live-peer-pills");
+    pills.innerHTML = `
+        <div class="live-pill top1">⭐ Нийт оноо: ${rec.xp} XP</div>
+        <div class="live-pill">🔥 Дараалсан зөв хариулт: ${rec.streak}</div>
+        <div class="live-pill">📘 Гүйцэтгэсэн хичээл: ${rec.completedLessons.length} / ${lessons.length}</div>
+    `;
+}
+
+function setUnitFilter(unit, btnEl) {
+    currentUnit = unit;
+    document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+    if (btnEl) btnEl.classList.add("active");
+    renderLessons();
+}
+
+function renderLessons() {
+    const grid = document.getElementById("lessons-grid");
+    grid.innerHTML = "";
+    const filtered = currentUnit === "ALL" ? lessons : lessons.filter(l => l.unit === currentUnit);
+    filtered.forEach(l => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+            <div>
+                <div class="lesson-tag">${l.icon} ${l.tag}</div>
+                <h3>${l.title}</h3>
+                <p>${l.desc}</p>
+            </div>
+            <button class="btn btn-primary" onclick="openLesson('${l.id}')">Даалгавар эхлүүлэх</button>
+        `;
+        grid.appendChild(card);
+    });
+}
+
+function updateLessonProgress() {
+    const done = Object.keys(lessonCompletedStages).length;
+    const total = 7;
+    const pct = Math.round((done / total) * 100);
+    document.getElementById("lesson-progress-fill").style.width = `${pct}%`;
+    document.getElementById("lesson-progress-label").textContent = `${done} / ${total}`;
+    if (done === total) {
+        document.getElementById("lesson-complete-banner").style.display = "block";
+    }
+}
+
+function markStageDone(stageKey) {
+    lessonCompletedStages[stageKey] = true;
+    updateLessonProgress();
+}
+
+function openLesson(id) {
+    currentLesson = lessons.find(x => x.id === id);
+    if (!currentLesson) return;
+    lessonCompletedStages = {};
+    pickedTermIndex = null;
+    solvedTermIndices = {};
+    solvedDefIndices = {};
+    document.getElementById("home-area").style.display = "none";
+    document.getElementById("scoreboard-area").style.display = "none";
+    document.getElementById("game-area").style.display = "block";
+    document.getElementById("lesson-complete-banner").style.display = "none";
+    document.getElementById("game-title").textContent = `${currentLesson.icon} ${currentLesson.title}`;
+    updateLessonProgress();
+    renderGameStages(currentLesson);
+}
+
+function renderGameStages(l) {
+    const body = document.getElementById("game-body");
+    body.innerHTML = "";
+
+    const theoryDiv = document.createElement("div");
+    theoryDiv.className = "theory-card";
+    const catsHTML = (l.theory.categories || []).map(c =>
+        `<div class="class-box"><strong>${c.title}</strong>${c.text}</div>`
+    ).join("");
+    theoryDiv.innerHTML = `
+        <h3>${l.theory.heading}</h3>
+        <p style="margin:0;">${l.theory.body}</p>
+        <div class="class-grid">${catsHTML}</div>
+        <div class="theory-highlight">${l.theory.clue}</div>
+    `;
+    body.appendChild(theoryDiv);
+
+    const tfDiv = document.createElement("div");
+    tfDiv.style.marginBottom = "24px";
+    tfDiv.innerHTML = `
+        <span class="stage-badge tf">1-р даалгавар • Баримт нягтлах радар (+10 XP)</span>
+        <div class="q-box">${l.trueFalse.stmt}</div>
+        <div class="tf-row">
+            <button type="button" class="tf-btn" id="tf-true" onclick="checkTF(true)">✅ Үнэн</button>
+            <button type="button" class="tf-btn" id="tf-false" onclick="checkTF(false)">❌ Худал</button>
+        </div>
+        <div class="feedback" id="tf-fb"></div>
+    `;
+    body.appendChild(tfDiv);
+
+    const fillDiv = document.createElement("div");
+    fillDiv.style.marginBottom = "24px";
+    const blanksCount = l.fillBlank.ans.length;
+    const chipsHTML = l.fillBlank.words.map((w, idx) =>
+        `<button type="button" class="word-chip" id="chip-${idx}" onclick="pickFillWord('${w.replace(/'/g, "\\'")}', ${idx})">🧩 ${w}</button>`
+    ).join("");
+    fillDiv.innerHTML = `
+        <span class="stage-badge fill">2-р даалгавар • Түлхүүр үг нөхөх тоглоом (+15 XP)</span>
+        <div class="fill-sentence" id="fill-sentence-box">
+            ${l.fillBlank.before}<span id="slot-0" style="text-decoration:underline; color:#7e22ce;">[ 1-р үг ]</span>${l.fillBlank.after}${blanksCount > 1 ? `<span id="slot-1" style="text-decoration:underline; color:#7e22ce;">[ 2-р үг ]</span>` : ""}${l.fillBlank.end}
+        </div>
+        <div class="word-bank" id="word-bank">${chipsHTML}</div>
+        <button type="button" class="btn btn-sub" style="width:auto;" onclick="resetFillBlank()">🔄 Дахин сонгох</button>
+        <div class="feedback" id="fill-fb"></div>
+    `;
+    body.appendChild(fillDiv);
+    window.__fillPicked = [];
+
+    const caseDiv = document.createElement("div");
+    caseDiv.style.marginBottom = "24px";
+    const caseOptsHTML = l.caseStudy.opts.map((opt, idx) =>
+        `<button type="button" class="opt-btn" id="case-opt-${idx}" onclick="checkCase(${idx})">${opt}</button>`
+    ).join("");
+    caseDiv.innerHTML = `
+        <span class="stage-badge case">3-р даалгавар • Бодит кейс мөрдөгч (+15 XP)</span>
+        <div class="case-story">${l.caseStudy.story}</div>
+        <div class="q-box">${l.caseStudy.question}</div>
+        <div id="case-opts">${caseOptsHTML}</div>
+        <div class="feedback" id="case-fb"></div>
+    `;
+    body.appendChild(caseDiv);
+
+    const clsDiv = document.createElement("div");
+    clsDiv.style.marginBottom = "24px";
+    const optsHTML = l.classify.opts.map((opt, idx) =>
+        `<button type="button" class="opt-btn" id="cls-opt-${idx}" onclick="checkClassify(${idx})">${opt}</button>`
+    ).join("");
+    clsDiv.innerHTML = `
+        <span class="stage-badge sort">4-р даалгавар • Түргэн ангилал (+15 XP)</span>
+        <div class="q-box">${l.classify.q}</div>
+        <div id="cls-opts">${optsHTML}</div>
+        <div class="feedback" id="cls-fb"></div>
+    `;
+    body.appendChild(clsDiv);
+
+    const matchDiv = document.createElement("div");
+    matchDiv.style.marginBottom = "24px";
+    matchDiv.innerHTML = `
+        <span class="stage-badge">5-р даалгавар • Ойлголт ба холболт (+10 XP тус бүр)</span>
+        <p style="color:#4b5563; font-size:0.9rem; margin:4px 0 10px 0;">Эхлээд <strong>1–5 дугаартай ойлголт</strong> дээр дарж, дараа нь баруун талын <strong>А–Д тодорхойлолт</strong> дээр дарж холбоорой.</p>
+        <div id="match-area"></div>
+        <div class="feedback" id="match-fb"></div>
+    `;
+    body.appendChild(matchDiv);
+    renderMatchGame(l.match);
+
+    if (l.studentQuest) {
+        const questDiv = document.createElement("div");
+        questDiv.innerHTML = `
+            <span class="stage-badge lab">6-р даалгавар • Сурагчийн бүтээлч дасгал (+20 XP)</span>
+            <div class="quest-box">
+                <div class="quest-prompt">${l.studentQuest.title}: ${l.studentQuest.prompt}</div>
+                <textarea class="quest-textarea" id="student-quest-input" placeholder="${l.studentQuest.placeholder}"></textarea>
+                <button type="button" class="btn btn-secondary" style="width:auto; margin-top:10px;" id="quest-submit-btn" onclick="submitStudentQuest()">✅ Хариултаа илгээж XP авах</button>
+            </div>
+            <div class="feedback" id="quest-fb"></div>
+        `;
+        body.appendChild(questDiv);
+    }
+}
+
+function checkTF(userChoice) {
+    if (lessonCompletedStages["tf"]) return;
+    const correctAns = currentLesson.trueFalse.ans;
+    const fb = document.getElementById("tf-fb");
+    const btnT = document.getElementById("tf-true");
+    const btnF = document.getElementById("tf-false");
+    btnT.disabled = true;
+    btnF.disabled = true;
+    fb.style.display = "block";
+
+    if (userChoice === correctAns) {
+        (userChoice ? btnT : btnF).classList.add("correct");
+        fb.className = "feedback correct";
+        fb.innerHTML = `✅ Зөв! ${currentLesson.trueFalse.exp}`;
+        markStageDone("tf");
+        recordProgress(10, true, "Баримт нягтлах радар", currentLesson.trueFalse.stmt);
+    } else {
+        (userChoice ? btnT : btnF).classList.add("wrong");
+        (correctAns ? btnT : btnF).classList.add("correct");
+        fb.className = "feedback wrong";
+        fb.innerHTML = `❌ Буруу. ${currentLesson.trueFalse.exp}`;
+        recordProgress(0, false, "Баримт нягтлах радар", currentLesson.trueFalse.stmt);
+    }
+}
+
+function pickFillWord(word, chipIdx) {
+    if (lessonCompletedStages["fill"]) return;
+    const needed = currentLesson.fillBlank.ans.length;
+    if (window.__fillPicked.length >= needed) return;
+
+    const slotIdx = window.__fillPicked.length;
+    window.__fillPicked.push({ word, chipIdx });
+    document.getElementById(`chip-${chipIdx}`).disabled = true;
+    const slotEl = document.getElementById(`slot-${slotIdx}`);
+    if (slotEl) {
+        slotEl.textContent = word;
+        slotEl.style.background = "#ede9fe";
+        slotEl.style.padding = "2px 8px";
+        slotEl.style.borderRadius = "6px";
+    }
+
+    if (window.__fillPicked.length === needed) {
+        const fb = document.getElementById("fill-fb");
+        fb.style.display = "block";
+        const isAllCorrect = window.__fillPicked.every((item, i) => item.word === currentLesson.fillBlank.ans[i]);
+        if (isAllCorrect) {
+            fb.className = "feedback correct";
+            fb.innerHTML = `✅ ${currentLesson.fillBlank.exp}`;
+            markStageDone("fill");
+            recordProgress(15, true, "Түлхүүр үг нөхөх", currentLesson.fillBlank.ans.join(", "));
+        } else {
+            fb.className = "feedback wrong";
+            fb.innerHTML = `❌ Зарим үг таарсангүй. Зөв дараалал: <strong>${currentLesson.fillBlank.ans.join(" → ")}</strong>. „Дахин сонгох“ товчийг дарж дахин оролдоорой.`;
+            recordProgress(0, false, "Түлхүүр үг нөхөх", "Буруу оролдлого");
+        }
+    }
+}
+
+function resetFillBlank() {
+    if (lessonCompletedStages["fill"]) return;
+    window.__fillPicked = [];
+    currentLesson.fillBlank.words.forEach((_, idx) => {
+        const chip = document.getElementById(`chip-${idx}`);
+        if (chip) chip.disabled = false;
+    });
+    currentLesson.fillBlank.ans.forEach((_, idx) => {
+        const slot = document.getElementById(`slot-${idx}`);
+        if (slot) {
+            slot.textContent = `[ ${idx + 1}-р үг ]`;
+            slot.style.background = "transparent";
+            slot.style.padding = "0";
+        }
+    });
+    const fb = document.getElementById("fill-fb");
+    fb.style.display = "none";
+}
+
+function checkCase(idx) {
+    if (lessonCompletedStages["case"]) return;
+    const correctIdx = currentLesson.caseStudy.ans;
+    const fb = document.getElementById("case-fb");
+    currentLesson.caseStudy.opts.forEach((_, i) => {
+        document.getElementById(`case-opt-${i}`).disabled = true;
+    });
+    fb.style.display = "block";
+
+    if (idx === correctIdx) {
+        document.getElementById(`case-opt-${idx}`).classList.add("correct");
+        fb.className = "feedback correct";
+        fb.innerHTML = `✅ Зөв шинжиллээ! ${currentLesson.caseStudy.exp}`;
+        markStageDone("case");
+        recordProgress(15, true, "Бодит кейс мөрдөгч", currentLesson.caseStudy.opts[idx]);
+    } else {
+        document.getElementById(`case-opt-${idx}`).classList.add("wrong");
+        document.getElementById(`case-opt-${correctIdx}`).classList.add("correct");
+        fb.className = "feedback wrong";
+        fb.innerHTML = `❌ Тохиолдлыг дахин нягталъя. ${currentLesson.caseStudy.exp}`;
+        recordProgress(0, false, "Бодит кейс мөрдөгч", currentLesson.caseStudy.opts[idx]);
+    }
+}
+
+function checkClassify(idx) {
+    if (lessonCompletedStages["classify"]) return;
+    const correctIdx = currentLesson.classify.ans;
+    const fb = document.getElementById("cls-fb");
+    currentLesson.classify.opts.forEach((_, i) => {
+        document.getElementById(`cls-opt-${i}`).disabled = true;
+    });
+    fb.style.display = "block";
+
+    if (idx === correctIdx) {
+        document.getElementById(`cls-opt-${idx}`).classList.add("correct");
+        fb.className = "feedback correct";
+        fb.innerHTML = `✅ Зөв ангиллаа! ${currentLesson.classify.exp}`;
+        markStageDone("classify");
+        recordProgress(15, true, "Түргэн ангилал", currentLesson.classify.opts[idx]);
+    } else {
+        document.getElementById(`cls-opt-${idx}`).classList.add("wrong");
+        document.getElementById(`cls-opt-${correctIdx}`).classList.add("correct");
+        fb.className = "feedback wrong";
+        fb.innerHTML = `❌ Дахин бодоорой. ${currentLesson.classify.exp}`;
+        recordProgress(0, false, "Түргэн ангилал", currentLesson.classify.opts[idx]);
+    }
+}
+
+function renderMatchGame(pairs) {
+    pickedTermIndex = null;
+    solvedTermIndices = {};
+    solvedDefIndices = {};
+
+    const area = document.getElementById("match-area");
+    area.innerHTML = "";
+    const fb = document.getElementById("match-fb");
+    if (fb) {
+        fb.style.display = "block";
+        fb.className = "feedback";
+        fb.style.background = "#eef2ff";
+        fb.style.color = "#3730a3";
+        fb.textContent = `Холбогдсон: 0 / ${pairs.length}. Зүүн талын дугаартай ойлголтоос нэгийг сонгоно уу.`;
+    }
+
+    const shuffledDefs = pairs
+        .map((p, origIdx) => ({ text: p.d, pairId: origIdx }))
+        .sort(() => Math.random() - 0.5);
+
+    const board = document.createElement("div");
+    board.className = "match-board";
+
+    const leftBox = document.createElement("div");
+    leftBox.className = "match-col-box";
+    leftBox.innerHTML = `<div class="match-col-heading">📌 1. Ойлголт (1–${pairs.length})</div>`;
+
+    pairs.forEach((p, tIdx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pair-btn";
+        btn.id = `term-btn-${tIdx}`;
+        btn.textContent = `${tIdx + 1}. ${p.t}`;
+        btn.onclick = () => selectMatchTerm(tIdx);
+        leftBox.appendChild(btn);
+    });
+
+    const rightBox = document.createElement("div");
+    rightBox.className = "match-col-box";
+    rightBox.innerHTML = `<div class="match-col-heading">📖 2. Тодорхойлолт (А–${DEF_LETTERS[pairs.length - 1] || "Д"})</div>`;
+
+    shuffledDefs.forEach((item, dIdx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pair-btn";
+        btn.id = `def-btn-${dIdx}`;
+        btn.dataset.pairId = String(item.pairId);
+        btn.dataset.label = DEF_LETTERS[dIdx] || String(dIdx + 1);
+        btn.textContent = `${DEF_LETTERS[dIdx] || dIdx + 1}. ${item.text}`;
+        btn.onclick = () => selectMatchDef(dIdx);
+        rightBox.appendChild(btn);
+    });
+
+    board.appendChild(leftBox);
+    board.appendChild(rightBox);
+    area.appendChild(board);
+}
+
+function selectMatchTerm(tIdx) {
+    if (solvedTermIndices[tIdx]) return;
+    const fb = document.getElementById("match-fb");
+    fb.style.display = "block";
+
+    document.querySelectorAll("#match-area .pair-btn").forEach(b => b.classList.remove("active-pick"));
+    pickedTermIndex = tIdx;
+    const termBtn = document.getElementById(`term-btn-${tIdx}`);
+    if (termBtn) termBtn.classList.add("active-pick");
+
+    fb.className = "feedback";
+    fb.style.background = "#eef2ff";
+    fb.style.color = "#3730a3";
+    fb.textContent = `${tIdx + 1}-р ойлголтыг сонголоо. Одоо баруун талаас тохирох тодорхойлолтыг дарна уу.`;
+}
+
+function selectMatchDef(dIdx) {
+    const defBtn = document.getElementById(`def-btn-${dIdx}`);
+    if (!defBtn || solvedDefIndices[dIdx]) return;
+    const fb = document.getElementById("match-fb");
+    fb.style.display = "block";
+
+    if (pickedTermIndex === null) {
+        fb.className = "feedback wrong";
+        fb.style.background = "";
+        fb.style.color = "";
+        fb.textContent = "Эхлээд зүүн талаас 1 ойлголт сонгоод, дараа нь тодорхойлолтыг дарна уу.";
+        return;
+    }
+
+    const tIdx = pickedTermIndex;
+    const termBtn = document.getElementById(`term-btn-${tIdx}`);
+    const targetPairId = Number(defBtn.dataset.pairId);
+    const totalPairs = currentLesson.match.length;
+
+    if (tIdx === targetPairId) {
+        solvedTermIndices[tIdx] = true;
+        solvedDefIndices[dIdx] = true;
+        pickedTermIndex = null;
+
+        if (termBtn) {
+            termBtn.classList.remove("active-pick");
+            termBtn.classList.add("solved");
+            termBtn.disabled = true;
+            termBtn.textContent = `✓ ${currentLesson.match[tIdx].t}`;
+        }
+        defBtn.classList.remove("active-pick");
+        defBtn.classList.add("solved");
+        defBtn.disabled = true;
+
+        const solvedCount = Object.keys(solvedTermIndices).length;
+        fb.className = "feedback correct";
+        fb.style.background = "";
+        fb.style.color = "";
+        fb.textContent = `✅ Зөв холбогдлоо! (${solvedCount}/${totalPairs})`;
+        recordProgress(10, true, "Ойлголт холбох", `${currentLesson.match[tIdx].t} ↔ ${currentLesson.match[tIdx].d}`);
+
+        if (solvedCount === totalPairs) {
+            markStageDone("match");
+            fb.textContent = `🎉 Бүх ${totalPairs} ойлголтыг амжилттай зөв холболоо!`;
+        }
+    } else {
+        if (termBtn) {
+            termBtn.classList.remove("active-pick");
+            termBtn.classList.add("flash-err");
+        }
+        defBtn.classList.add("flash-err");
+        pickedTermIndex = null;
+
+        setTimeout(() => {
+            if (termBtn) termBtn.classList.remove("flash-err");
+            defBtn.classList.remove("flash-err");
+        }, 550);
+
+        fb.className = "feedback wrong";
+        fb.style.background = "";
+        fb.style.color = "";
+        fb.textContent = "❌ Тохирохгүй байна. Өөр ойлголт сонгоод дахин холбож үзээрэй.";
+        recordProgress(0, false, "Ойлголт холбох", "Буруу холболт");
+    }
+}
+
+function submitStudentQuest() {
+    if (lessonCompletedStages["quest"] || !currentLesson || !currentLesson.studentQuest) return;
+    const inputEl = document.getElementById("student-quest-input");
+    const fb = document.getElementById("quest-fb");
+    const text = (inputEl ? inputEl.value : "").trim();
+    fb.style.display = "block";
+
+    if (text.length < 12) {
+        fb.className = "feedback wrong";
+        fb.textContent = "✏️ Хариултаа дор хаяж 12 тэмдэгтээр дэлгэрэнгүй бичиж илгээнэ үү.";
+        return;
+    }
+
+    inputEl.disabled = true;
+    const btn = document.getElementById("quest-submit-btn");
+    if (btn) btn.disabled = true;
+    fb.className = "feedback correct";
+    fb.innerHTML = `✅ Бүтээлч дасгал бүртгэгдлээ! ${currentLesson.studentQuest.exp}`;
+    markStageDone("quest");
+    recordProgress(20, true, "Сурагчийн бүтээлч дасгал", text);
+}
+
+function goHome() {
+    currentLesson = null;
+    document.getElementById("game-area").style.display = "none";
+    document.getElementById("scoreboard-area").style.display = "none";
+    document.getElementById("home-area").style.display = "block";
+    renderLiveBoard();
+}
+
+function openScoreboard() {
+    document.getElementById("home-area").style.display = "none";
+    document.getElementById("game-area").style.display = "none";
+    document.getElementById("scoreboard-area").style.display = "block";
+
+    const isAdmin = currentUser && currentUser.role === "admin";
+    document.getElementById("clear-log-btn").style.display = isAdmin ? "inline-block" : "none";
+    document.getElementById("admin-summary-area").style.display = isAdmin ? "block" : "none";
+    document.getElementById("scoreboard-title").textContent = isAdmin
+        ? "🛡️ Админ хяналт — Сурагчдын даалгавар гүйцэтгэлийн оноо (Бүлэг бүлгээр)"
+        : `📊 ${currentUser.name} (${currentUser.className}) — Миний даалгавар гүйцэтгэлийн оноо`;
+
+    const records = getRecords();
+    const allList = Object.values(records).sort((a, b) => b.xp - a.xp);
+    const content = document.getElementById("scoreboard-content");
+
+    if (!isAdmin) {
+        const key = `${currentUser.className}__${currentUser.name}`;
+        const me = records[key] || { name: currentUser.name, className: currentUser.className, xp: 0, streak: 0, completedLessons: [], details: [] };
+        const detailRows = (me.details || []).length
+            ? `<ul class="detail-log">${me.details.map(d => `<li>[${d.time}] <strong>${d.lesson}</strong> — ${d.stage}: ${d.text} (<strong>+${d.points} XP</strong>)</li>`).join("")}</ul>`
+            : `<span style="color:#6b7280; font-size:0.85rem;">Одоогоор даалгавар гүйцэтгээгүй байна.</span>`;
+        content.innerHTML = `
+            <table>
+                <thead>
+                    <tr>
+                        <th>Сурагч</th>
+                        <th>Бүлэг</th>
+                        <th>Цол</th>
+                        <th>Нийт оноо</th>
+                        <th>Гүйцэтгэсэн хичээл</th>
+                        <th>Даалгаврын түүх</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>${me.name}</strong></td>
+                        <td>${me.className}</td>
+                        <td>${getRankByXP(me.xp)}</td>
+                        <td><span class="score-pill">${me.xp} XP</span></td>
+                        <td>${me.completedLessons.length} / ${lessons.length}</td>
+                        <td>${detailRows}</td>
+                    </tr>
+                </tbody>
+            </table>
+        `;
+        return;
+    }
+
+    const totalStudents = allList.length;
+    const totalXP = allList.reduce((sum, s) => sum + (s.xp || 0), 0);
+    const avgXP = totalStudents ? Math.round(totalXP / totalStudents) : 0;
+    document.getElementById("admin-summary-area").innerHTML = `
+        <div class="admin-summary-strip">
+            <div class="admin-stat-box"><span>Нийт нэвтэрсэн сурагч</span><strong>${totalStudents}</strong></div>
+            <div class="admin-stat-box"><span>Нийт цугларсан XP</span><strong>${totalXP} XP</strong></div>
+            <div class="admin-stat-box"><span>Дундаж оноо</span><strong>${avgXP} XP</strong></div>
+        </div>
+    `;
+
+    if (!allList.length) {
+        content.innerHTML = "<p style='color:#6b7280;'>Одоогоор нэвтэрч даалгавар гүйцэтгэсэн сурагчийн бүртгэл алга байна.</p>";
+        return;
+    }
+
+    const grouped = {};
+    allList.forEach(st => {
+        const cls = st.className || "Тодорхойгүй";
+        if (!grouped[cls]) grouped[cls] = [];
+        grouped[cls].push(st);
+    });
+    const orderedClasses = [...CLASSES_ORDER, ...Object.keys(grouped).filter(c => !CLASSES_ORDER.includes(c))];
+
+    content.innerHTML = orderedClasses.filter(c => grouped[c] && grouped[c].length).map(cls => {
+        const studentsInClass = grouped[cls];
+        const clsAvg = Math.round(studentsInClass.reduce((acc, s) => acc + (s.xp || 0), 0) / studentsInClass.length);
+        const rowsHTML = studentsInClass.map((s, idx) => {
+            const logPreview = (s.details && s.details.length)
+                ? `<ul class="detail-log">${s.details.slice(0, 4).map(d => `<li>[${d.time}] ${d.stage}: ${d.text} (+${d.points} XP)</li>`).join("")}</ul>`
+                : `<span style="color:#9ca3af; font-size:0.8rem;">Түүх алга</span>`;
+            return `
+                <tr>
+                    <td>${idx + 1}</td>
+                    <td><strong>${s.name}</strong></td>
+                    <td>${getRankByXP(s.xp)}</td>
+                    <td><span class="score-pill">${s.xp} XP</span></td>
+                    <td>${(s.completedLessons || []).length} / ${lessons.length}</td>
+                    <td>${logPreview}</td>
+                    <td>${s.updatedAt || "-"}</td>
+                </tr>
+            `;
+        }).join("");
+        return `
+            <div class="class-group-card">
+                <div class="class-group-header">
+                    <div class="class-group-title">🏫 ${cls} бүлэг (${studentsInClass.length} сурагч)</div>
+                    <div class="class-group-meta">Бүлгийн дундаж: ${clsAvg} XP</div>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Сурагчийн нэр</th>
+                            <th>Цол</th>
+                            <th>Гүйцэтгэлийн оноо</th>
+                            <th>Хичээл</th>
+                            <th>Сүүлийн даалгаврууд</th>
+                            <th>Шинэчлэгдсэн</th>
+                        </tr>
+                    </thead>
+                    <tbody>${rowsHTML}</tbody>
+                </table>
+            </div>
+        `;
+    }).join("");
+}
+
+function clearAllStudentLogs() {
+    if (!currentUser || currentUser.role !== "admin") return;
+    if (!confirm("Нэвтэрсэн бүх сурагчийн даалгаврын оноо болон бүртгэлийг устгах уу?")) return;
+    localStorage.removeItem(STORAGE_KEY);
+    openScoreboard();
+}
+
+function downloadCSV() {
+    const records = getRecords();
+    const isAdmin = currentUser && currentUser.role === "admin";
+    let list = Object.values(records);
+    if (!isAdmin) {
+        const key = `${currentUser.className}__${currentUser.name}`;
+        list = records[key] ? [records[key]] : [];
+    }
+    const rows = [["Бүлэг", "Сурагчийн нэр", "Цол", "Нийт XP", "Дараалал", "Гүйцэтгэсэн хичээлийн тоо", "Сүүлд шинэчлэгдсэн"]];
+    list.forEach(r => {
+        rows.push([
+            r.className || "",
+            r.name,
+            getRankByXP(r.xp),
+            r.xp,
+            r.streak,
+            (r.completedLessons || []).length,
+            r.updatedAt || ""
+        ]);
+    });
+    const csvContent = "\uFEFF" + rows.map(e => e.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = isAdmin ? "niigem8_admin_buleg_onoo.csv" : `niigem8_${currentUser.name}_onoo.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>
