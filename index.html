@@ -471,44 +471,120 @@
         .correct { background: #d1fae5 !important; border-color: #10b981 !important; color: #065f46; font-weight: 700; }
         .wrong { background: #fee2e2 !important; border-color: #ef4444 !important; color: #991b1b; }
         .feedback {
-            margin-top: 8px;
+            margin-top: 10px;
             padding: 12px 14px;
             border-radius: 10px;
             display: none;
             line-height: 1.5;
             font-size: 0.92rem;
         }
-        .match-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-        @media (max-width: 600px) {
-            .match-wrap { grid-template-columns: 1fr; }
-            .tf-row { grid-template-columns: 1fr; }
+
+        /* Шинэ цэвэр холболтын картууд */
+        .match-card-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 10px;
         }
-        .m-col-title {
-            font-size: 0.85rem;
-            font-weight: 700;
-            color: #4b5563;
-            margin-bottom: 8px;
-        }
-        .m-item {
+        .match-row-card {
+            display: grid;
+            grid-template-columns: minmax(200px, 1fr) minmax(240px, 1.5fr);
+            gap: 12px;
+            align-items: center;
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
             padding: 12px 14px;
-            border: 2px solid #e5e7eb;
-            border-radius: 10px;
-            margin-bottom: 8px;
-            cursor: pointer;
-            font-weight: 600;
-            background: #fff;
-            font-size: 0.9rem;
             transition: border-color 0.15s ease, background 0.15s ease;
         }
-        .m-item:hover:not(.matched) {
-            border-color: #818cf8;
-            background: #f8fafc;
+        @media (max-width: 650px) {
+            .match-row-card { grid-template-columns: 1fr; }
+            .tf-row { grid-template-columns: 1fr; }
         }
-        .m-item.selected {
-            border-color: #4f46e5 !important;
-            background: #e0e7ff !important;
+        .match-row-card.row-correct {
+            background: #ecfdf5;
+            border-color: #10b981;
+        }
+        .match-row-card.row-wrong {
+            background: #fef2f2;
+            border-color: #ef4444;
+        }
+        .match-term-label {
+            font-weight: 700;
             color: #1e1b4b;
-            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
-        .m-item.matched {
-            border
+        .match-select {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 9px;
+            border: 1.5px solid #cbd5e1;
+            background: #ffffff;
+            font-size: 0.9rem;
+            color: #1f2937;
+            font-weight: 500;
+        }
+        .match-select:focus {
+            outline: none;
+            border-color: #4f46e5;
+        }
+        .match-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .quest-box {
+            background: #f0f9ff;
+            border: 1.5px solid #bae6fd;
+            border-left: 4px solid #0284c7;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+        .quest-prompt {
+            font-weight: 700;
+            color: #0c4a6e;
+            margin-bottom: 10px;
+            font-size: 0.96rem;
+        }
+        .quest-textarea {
+            width: 100%;
+            box-sizing: border-box;
+            min-height: 76px;
+            border: 1.5px solid #7dd3fc;
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-family: inherit;
+            font-size: 0.92rem;
+            background: #ffffff;
+            color: #1f2937;
+            resize: vertical;
+        }
+        .quest-textarea:focus {
+            outline: none;
+            border-color: #0284c7;
+        }
+
+        .complete-banner {
+            display: none;
+            margin-top: 22px;
+            padding: 18px 20px;
+            border-radius: 14px;
+            background: linear-gradient(120deg, #ecfdf5, #d1fae5);
+            border: 2px solid #10b981;
+            color: #065f46;
+            font-weight: 700;
+        }
+
+        .pop-toast {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            background: #4f46e5;
+            color: #fff;
+            padding: 12px 18px;
